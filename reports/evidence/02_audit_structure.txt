@@ -1,0 +1,26 @@
+﻿P01-tables | OK | employee_work_time=Employee Work Time/scope=x_2326042_contin, action_log=Action Log/scope=x_2326042_contin, skill=Skill/scope=x_2326042_contin, employee_profile=Employee Profile/scope=x_2326042_contin, resource_plan=Resource Plan/scope=x_2326042_contin, time_card=Time Card/scope=x_2326042_contin, project_task=Continuity Project Task/scope=x_2326042_contin
+P01-no-old-tables | OK | old-scope tables=0
+P01-indexes | OK | (sys_index not queryable / none)
+P01-unique-flags | OK | name,project_task,employee,idempotency_key
+P02-role | OK | x_2326042_contin.user
+P02-acls | OK | 10 -> record:x_2326042_contin_action_log:write, record:x_2326042_contin_resource_plan:read, record:x_2326042_contin_project_task:read, record:x_2326042_contin_skill:read, record:x_2326042_contin_employee_work_time:read, ui_page:x_2326042_contin_workspace:read, record:x_2326042_contin_employee_profile:read, record:x_2326042_contin_time_card:read, record:x_2326042_contin_action_log:delete, record:x_2326042_contin_action_log:read
+P02-related | OK | x_2326042_contin_employee_profile.employee, REL:b097232161b6405abb7b897e8c10746e, x_2326042_contin_employee_work_time.resource_plan, x_2326042_contin_resource_plan.project_task
+P03-seed | OK | users=11 profiles=11 tasks=6 rp=6 ewt=8 cards=10 log=9
+P04-item | OK | 6632da1993815b10be68f925b503d633/scope=global/flow=Continuity – Absence Request/active=1/method=submit
+P04-vars | OK | absent_user,start_date,end_date,absence_reason
+P04-var-scope | OK | absence_reason/global,absent_user/global,end_date/global,start_date/global
+P04-catalog-client-scripts | OK | count=0
+P04-form-client-scripts | OK | CS-PT-1 Project manager from assignment  ; CS-EWT-1 Clear employee when replacement ; CS-EP-1 Daily hours ceiling message
+P05-ui-page | OK | workspace | workspace(sys_ux_page_registry in scope)=0 | ux_route acl=0
+P05-menu | OK | Continuity AI / modules=Continuity AI Workspace
+P07-mock | OK | mock flows/apis=0
+P08-atf | OK | suites= tests=0
+P10-script-includes | OK | ContinuityFlowSupport,ContinuityAccess,ContinuityStore,ContinuityStatus,ContinuityDates,ContinuityCoverage,ContinuityExecution,ContinuityCapacity,ContinuityAgentRunner,ContinuityContract,ContinuityAgentTools
+P10-business-rules | OK | VAL-6 EWT employee must be a team member ; VAL-1 Time Card week start and hours ; VAL-3 Max daily hours 0-8 ; VAL-4 Project task dates and project man ; VAL-5 Resource plan copies task fields ; ROL-1 EWT planned hours from work cards ; SYNC-1 Project task to resource plan ; VAL-2 Work card requires matching EWT ; ROL-2 Resource plan hours from EWTs ; VAL-7 Action Log is append-only
+P10-rest | OK | Continuity Contract base=/api/x_2326042_contin/continuity ops=17
+P10-rest-paths | OK | GET /v1/continuity/absences ; GET /v1/continuity/absent-employees ; GET /v1/continuity/alerts ; GET /v1/continuity/capacity ; GET /v1/continuity/context ; GET /v1/continuity/employee-status ; GET /v1/continuity/handover/{task_sys_id} ; GET /v1/continuity/home/cards ; POST /v1/continuity/items/{item_id}/allocation ; POST /v1/continuity/items/{item_id}/allocation/validate ; GET /v1/continuity/items/{item_id}/candidates ; GET /v1/continuity/manual/{user_sys_id}/items ; POST /v1/continuity/manual/{user_sys_id}/items/{item_id}/analyze ; GET /v1/continuity/profile/{user_sys_id}/actions ; GET /v1/continuity/ritm/{sys_id} ; POST /v1/continuity/ritm/{sys_id}/approval ; GET /v1/continuity/scan/{user_sys_id}
+P12-agents | OK | sn_aia_agent table exists=false
+P13-flow | OK | Continuity – Absence Request status=published id=39aaf50f6cdb4906ae65ed485aeb2f66
+P13-actions | OK | Continuity – Validate Request ; Continuity – Close Request ; Continuity – Finalize ; Continuity – Resolve Approver ; Continuity – Analyze Impact and Recommend ; Continuity – Run Status ; Continuity – Create Freeze Cards ; Continuity – Execute Decided Items
+P13-no-br-on-ritm | OK | BR on sc_req_item/sc_request=0
+X-scope-privileges | OK | sys_scope_privilege in new scope=26

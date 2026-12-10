@@ -1,0 +1,27 @@
+﻿
+PROBE {"at":"2026-12-08 14:48:17","req":{"number":"REQ0010012","sys_id":"11ef4b51930d5b10be68f925b503d64c","request_sta
+te":"closed_complete","active":"0"},"ritm":{"number":"RITM0010012","sys_id":"9def4b51930d5b10be68f925b503d64c","state":
+"Closed Complete","active":"0","stage":"request_approved","vars":{"absent_user":"שירה בן דוד 
+","dept_head":"","start":"2027-01-18","end":"2027-01-19","reason":"vacation","description":"R3 concurrency test"}},"app
+rovals":[{"sys_id":"5aef0f51930d5b10be68f925b503d622","approver":"cai.maya","state":"approved","updated_by":"cai.maya",
+"updated":"2026-12-08 14:47:31"}],"flow":[{"sys_id":"29ef4b519e0d5b109c67d6dc686d11d1","name":"Continuity – Absence Req
+uest","state":"COMPLETE","actions":[]}],"cards":[{"sys_id":"82005391930d5b10be68f925b503d617","user":"cai.shira","type"
+:"absence","week":"2027-01-17","sun":"0","mon":"8","tue":"8","updated":"2026-12-08 14:48:03"}],"log":["2026-12-08 
+14:47:16 | approval_decision | blocked | not_approver | cai.shira | cai.itzik | 4aff8f51930d5b10be68f925b503d672 | 
+","2026-12-08 14:47:31 | approval_decision | success |  | cai.shira | cai.maya | 31001391930d5b10be68f925b503d6f1 | 
+","2026-12-08 14:47:32 | scan_items | success |  | cai.shira | system | 42005391930d5b10be68f925b503d61e | 
+","2026-12-08 14:47:32 | match_candidates | success |  | cai.shira | system | ca005391930d5b10be68f925b503d636 | 
+","2026-12-08 14:47:51 | allocation_approved | success |  | cai.shira | cai.maya | ae105391930d5b10be68f925b503d672 | 
+9def4b51930d5b10","2026-12-08 14:48:00 | exec_claim | success |  | cai.shira | admin | 
+30201791930d5b10be68f925b503d66e | 9def4b51930d5b10","2026-12-08 14:48:00 | transfer_hours | success |  | cai.itzik | 
+admin | 38201791930d5b10be68f925b503d679 | 9def4b51930d5b10","2026-12-08 14:48:00 | exec_item | success |  | cai.shira 
+| admin | f0201791930d5b10be68f925b503d67a | 9def4b51930d5b10"],"notes":["2026-12-08 14:47:01 מאיה לוי  requested to 
+approve task","2026-12-08 14:47:31 System Administrator approved the task by impersonating מאיה לוי ","2026-12-08 
+14:48:03 כל פריטי העבודה כוסו; ההיעדרות נרשמה"],"tasks":[{"number":"PRJTASK002006","sys_id":"12dfc751930d5b10be68f925b5
+03d6db","rp":"5edfc751930d5b10be68f925b503d6f8","rp_planned":"8","ewt":[{"sys_id":"7c201791930d5b10be68f925b503d66f","u
+ser":"cai.itzik","planned":"8","replacement":"1","updated":"2026-12-08 14:48:00"},{"sys_id":"9adfc751930d5b10be68f925b5
+03d6fa","user":"cai.shira","planned":"0","replacement":"0","updated":"2026-12-08 14:48:00"}],"work":[{"sys_id":"3c20179
+1930d5b10be68f925b503d670","user":"cai.itzik","week":"2027-01-17","days":"0/8/0/0/0"},{"sys_id":"52dfc751930d5b10be68f9
+25b503d6fe","user":"cai.shira","week":"2027-01-17","days":"0/0/0/0/0"}]}]}
+
+

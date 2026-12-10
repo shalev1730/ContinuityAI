@@ -1,0 +1,16 @@
+﻿PASS AC1 active cai.* users=11
+PASS AC2 users with last_name/manager set or no first_name=0
+PASS AC3 SOW dept_head=cai.maya
+PASS AC4 groups DEV=cai.or,QA=-,Integration=-
+PASS AC5 team memberships=11 (platform-added other memberships=11)
+PASS AC6 role grants=11
+PASS AC7 skills=9
+PASS AC8 profiles=11 without skills=0
+PASS AC9 project tasks=6 state not 1/2=0
+PASS AC10 resource plans=6 EWT on 001249=0
+PASS AC11 EWT=7 itzik replacement on 001248=1
+INFO AC12 time cards total=8 non-work=0 (seed baseline expects 8 work / 0 non-work; RITM scenarios add freeze/absence)
+PASS AC13 planned_hours PRJTASK001251=24, PRJTASK001245=6, PRJTASK001248=4, PRJTASK001249=empty, PRJTASK001247=24, PRJTASK001250=15
+INFO AC14 RITMs of the item=0 action log rows=0
+PASS AC18 D=14 PRJTASK001247.planned_start=2026-12-06 week_start not Sunday=0 HOLD cards with sunday=0=3
+SHIFT CHECK T=2026-12-16: D=21

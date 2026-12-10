@@ -1,0 +1,71 @@
+Final Pre-Freeze — HF-09 demo scenario, final integration test and C-10 freshness, 2026-12-09 ~13:45–14:10 local.
+All business actions in the impersonated browser session of the named user (identity read back before each block).
+
+================ A. HF-09 demo (PRJTASK002052, f95defed93c51f10be68f925b503d6f4) ================
+Created by DEMO-HF09_task_scoped.js (admin fixture): task + automatic RP (HF-07) + EWT/cards; DEMO-HF09_notes_global.js:
+11 journal entries (8 work notes, 3 comments) by cai.or ×3, cai.daniel ×4, cai.shira ×2, cai.lior ×1, cai.maya ×1,
+dated 16.11–8.12.2026 (original author in sys_created_by).
+Before: EWT daniel 14 (Sun4/Mon4/Tue3/Wed3, week 7.2.2027), or 6 (Sun3/Mon3), shira 6 (Thu 4.2 =4, Thu 11.2 =2); RP 26.
+REQ0010048 / RITM0010048 ordered as cai.daniel (catalog REST, 7–11.2.2027, "חופשה משפחתית מתוכננת"), approved by cai.maya (C-09)
+Flow: agents ran (phase replacement_review): 1 item PRJTASK002052, 14 h, skills API/SQL/Security/JavaScript/Python, summary from the description.
+C-10 (maya): recommended shira (38 free), itzik (40), or (34), maya (40); options "כיסוי מלא: …" ×3.
+C-12 (maya): itzik 8 + shira 6 → 200 "ההחלפה אושרה ובוצעה"; RITM Closed Complete.
+After: itzik=8 (R, new EWT, card Sun 8) · shira=12 (same EWT/card: Sun 0→6, Thu 2 kept; is_replacement stays false) · daniel=0
+       or=6 unchanged · RP 26 → 26.
+C-13 (replacement view) — v3 analysis (after the "טרם נפתרה" classifier fix):
+  counts: done 4 (lior spec, daniel REST, daniel OAuth, shira DEV tests), progress 2, open 4, risks 3, notes 11
+  absent_responsibility (explicit "באחריות דניאל אלון"): 5 — open: error handling / retry, integration tests, technical docs,
+     run retry vs test env; progress: retry mechanism (branch feature/retry-server-errors)
+  others_open (NOT handed over): "מיפוי שדות וסנכרון נתוני מחלקות … – באחריות אור שלו" (progress, owner אור שלו)
+  unowned_open: HTTP 500 issue (daniel's note — author ≠ owner, no owner stated), production dependency (security approval)
+  risks: issue HTTP 500 · constraint "שימו לב: אין להריץ סנכרון מלא…" · blocker "תלות: פריסה לסביבת הייצור…"
+  order: documented (שלב 1–4) · responsibility_note "האחריות של דניאל אלון נקבעה לפי ציון מפורש בתיעוד."
+  shira: transfers [6h from דניאל אלון, co=איציק מור, via request, approved by מאיה לוי]; before 6, moved 6, now 12;
+         cards: 31.1 week Thu 4.2 4h moved 0 · 7.2 week Sun 6 moved 6, Thu 11.2 2 moved 0
+  itzik: transfers [8h from דניאל אלון, co=שירה בן דוד]; before 0, moved 8, now 8; card Sun 7.2 8 moved 8
+  → each replacement sees only the hours moved to them; the other replacement is named, never their hours.
+Access: cai.or (team lead, not a replacement) 403 · cai.maya 403 · cai.daniel (the absent employee) 403 ·
+        cai.lior on PRJTASK002051 (not a replacement there) 403 "אין לך סיכום העברת אחריות במשימה זו".
+Sparse documentation: PRJTASK002050 (no notes) as daniel and PRJTASK002055 (no notes) as shira → counts 0, "אין הערות עבודה
+  מתועדות", "התיעוד אינו מציין במפורש אילו פעולות היו באחריות …" — nothing invented. Screenshot 69.
+Screenshots (as cai.shira): 61 overview · 62 next work · 63 documentation (one entry expanded) · 64 hours · 65 hours dark mode.
+
+Fix found during this test: "התקלה טרם נפתרה" was classified done ("נפתרה"); now a negated resolution ("טרם/לא נפתר…")
+is not "resolved". Analysis version bumped to 3 — handovers saved with older rules are recomputed by C-13 (generated_live).
+
+================ B. Final integration test (section 3) ================
+0  prerequisite: cai.itzik ordered absence 13–17.6.2027 (REQ/RITM0010049); cai.maya approved; closed (no items), absence cards Sun–Thu 8.
+1  cai.or created PRJTASK002055 (300333a193491f10be68f925b503d6b2) in the REGULAR FORM (x_2326042_contin_project_task.do,
+   typed fields, Submit) — screenshot 66. sys_created_by=cai.or.
+   Found + fixed on the way: (a) the read ACL hid every field of a NEW record (no group yet) → read ACL allows a work
+   manager on a new record; (b) the table extends task, whose base field ACLs (task.short_description / description / state /
+   work_notes / comments) need itil/task_editor → table-specific field ACLs with the record-write rule.
+2  automatic Resource Plan 7d13f3a193491f10be68f925b503d63f: 1 plan, DEV, 13.6–17.6.2027, created_by=cai.or
+3–5 cai.or (Table API, own identity): EWT itzik (dc3377a1…) + card Sun 4/Mon 4; EWT shira (6c333ba1…) + card Tue 3 →
+   rollup itzik=8, shira=3, RP=11 (created_by cai.or)
+   approval authority NOT extended: as cai.or C-14 canManualContinuty=false, C-16 403, C-12 on itzik's item 403
+6  cai.maya: alert new_task_absent PRJTASK002055 / איציק מור (status pending) — screenshot 68
+7–8 C-14 canManualContinuty=true; C-16 item 8h "ממתין להחלטה"; C-17 200 "הבדיקה הושלמה"; C-10 summary (description), skills
+   API/SQL/HTML/JavaScript/Python, candidates with matched/missing skills, options: ליאור / דניאל / שירה
+9–11 C-12 (maya): shira 8 → 200 "ההחלפה אושרה ובוצעה" (shira already held 3 h on the task)
+   Before: shira EWT 3 (card 0/0/3/0/0), itzik 8 (4/4/0/0/0), RP 11
+   After : shira EWT 11 (same card 8/0/3/0/0, flag unchanged), itzik 0 (0/0/0/0/0), RP 11
+12 Action Log: c37373e1 match_candidates · f27373e1 scan_items · 96837ba1 allocation_approved · 5a837ba1 exec_claim ·
+   9e83f3e1…cb transfer_hours shira hours=8 days=[13.6.2027 8] · 5683f3e1 exec_item success · 9e83f3e1…ce handover_summary (all by cai.maya)
+13 maya's alert for the task: 0
+14 cai.shira: alert assigned_replacement "שובצת כמחליף למשימה חדשה" (open_handover) — screenshot 67
+15–17 shira opened the handover from the alert: header itzik→shira, 8 h; hours tab: moved 8, before 3, now 11; transfer row
+   14:01 9.12.2026 · איציק מור · 8 · 13.6.2027 (8); day cards Sun 13.6 8 (moved) / Tue 15.6 3 (previous) — screenshots 69, 70
+   = Time Cards (8+3=11) = EWT 11 = Action Log transfer 8.
+
+================ C. C-10 freshness without a new Match (PRJTASK002056, 8eb3f7e193491f10be68f925b503d63f) ================
+cai.or created the task, itzik 4 h (Wed). cai.maya ran C-17 once.
+Before: candidate ליאור כהן free=40 "מתאים לכל דרישות המשימה וזמין לביצוע כל השעות הנדרשות."; options: ליאור, סיוון.
+cai.or then loaded lior Sun–Thu 8 on the same week (no new analysis).
+After (C-10 only): lior no longer recommended; stored option "כיסוי מלא: ליאור כהן" dropped (only סיוון remains);
+  lior in manual list with available_hours 0; C-11 for lior 4 h → invalid "אין מספיק שעות פנויות ב-13/06/2027 עבור ליאור כהן".
+  → no stale explanation is shown. Item then covered by סיוון 4 (200) — no open alert left.
+
+================ D. Regression ================
+Safe ATF suite (606e95ba…) after the final deploy: 11/11 success (evidence 64). sn_atf.runner.enabled true only for the run → false.
+Fault property x_2326042_contin.test.fail_transfer: back to "" (HF-10).

@@ -1,0 +1,23 @@
+﻿
+MANUAL {"at":"2026-12-08 14:38:31","log":[{"at":"2026-12-08 14:37:10","type":"scan_items","outcome":"success","error":"
+","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"scan:manual:f2e0965593815b10be68f925b503d68f:2026
+1208:req-5d3f3986-ae1a-4af9-abbe-29505a98c721","sys_id":"46adcbd993c95b10be68f925b503d608","before_absent_cards":"","af
+ter_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:37:10","type":"match_candidates","outcome":"success","e
+rror":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"match:manual:f2e0965593815b10be68f925b503d
+68f:db7c0bd593c95b10be68f925b503d69d:02adcbd993c95b10be68f925b503d6c6","sys_id":"c2adcbd993c95b10be68f925b503d6c6","bef
+ore_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:37:45","type":"allocation_appro
+ved","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"alloc:manual:f2
+e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d:54a8b0fb-fb89-43da-a2f7-96e8eb8eb32e","sys_id":"26cdcfd
+993c95b10be68f925b503d610","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 
+14:37:45","type":"exec_item","outcome":"failed","error":"הזרקת כשל לבדיקה (x_2326042_contin.test.fail_transfer) | 
+הושלמו קודם: שירה בן דוד","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"item-x:aecd031d93c95b10be
+68f925b503d61d","sys_id":"62cd031d93c95b10be68f925b503d61e","before_absent_cards":"","after_absent_cards":"","after_rep
+_cards":""},{"at":"2026-12-08 14:37:45","type":"exec_claim","outcome":"success","error":"","target":"cai.lior","by":"ca
+i.maya","absence_ritm":"(empty)","key":"claim:26cdcfd993c95b10be68f925b503d610","sys_id":"e2cdcfd993c95b10be68f925b503d
+613","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""}],"rp_planned":"8","ewt":["cai.lior 
+planned=4 replacement=0 1f7c0bd593c95b10be68f925b503d6a0","cai.shira planned=4 replacement=1 
+6acd031d93c95b10be68f925b503d600"],"work":["cai.shira week 2027-01-10 0/4/0/0/0 
+22cd031d93c95b10be68f925b503d602","cai.lior week 2027-01-10 4/0/0/0/0 
+9f7c0bd593c95b10be68f925b503d6ae"],"newest_ritm":"RITM0010011"}
+
+

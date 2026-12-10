@@ -1,0 +1,25 @@
+﻿
+MANUAL {"at":"2026-12-08 14:36:05","log":[{"at":"2026-12-08 14:35:05","type":"scan_items","outcome":"success","error":"
+","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"scan:manual:f2e0965593815b10be68f925b503d68f:2026
+1208:req-d2de9041-7ccf-409d-91e2-0a6d09655965","sys_id":"a32dcb9993c95b10be68f925b503d6e9","before_absent_cards":"","af
+ter_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:35:05","type":"match_candidates","outcome":"success","e
+rror":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"match:manual:f2e0965593815b10be68f925b503d
+68f:e57cc7d593c95b10be68f925b503d61b:ef2dcb9993c95b10be68f925b503d6f6","sys_id":"a32dcb9993c95b10be68f925b503d6f7","bef
+ore_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:35:32","type":"exec_item","outc
+ome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"item:1a4d879993c95b10be68
+f925b503d6b9","sys_id":"124dcf9993c95b10be68f925b503d69f","before_absent_cards":"","after_absent_cards":"","after_rep_c
+ards":""},{"at":"2026-12-08 14:35:32","type":"allocation_approved","outcome":"success","error":"","target":"cai.lior","
+by":"cai.maya","absence_ritm":"(empty)","key":"alloc:manual:f2e0965593815b10be68f925b503d68f:e57cc7d593c95b10be68f925b5
+03d61b:b39f1c04-8818-491e-817f-e2de9b003286","sys_id":"1a4d879993c95b10be68f925b503d6b9","before_absent_cards":"","afte
+r_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:35:32","type":"handover_summary","outcome":"success","err
+or":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"handover:1a4d879993c95b10be68f925b503d6b9","
+sys_id":"524dcf9993c95b10be68f925b503d6a1","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at"
+:"2026-12-08 14:35:32","type":"exec_claim","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_
+ritm":"(empty)","key":"claim:1a4d879993c95b10be68f925b503d6b9","sys_id":"d24d879993c95b10be68f925b503d6bc","before_abse
+nt_cards":"","after_absent_cards":"","after_rep_cards":""}],"rp_planned":"6","ewt":["cai.lior planned=0 replacement=0 
+697cc7d593c95b10be68f925b503d65e","cai.daniel planned=6 replacement=1 
+9e4dcf9993c95b10be68f925b503d694"],"work":["cai.daniel week 2027-01-10 0/6/0/0/0 
+564dcf9993c95b10be68f925b503d696","cai.lior week 2027-01-10 0/0/0/0/0 
+e17cc7d593c95b10be68f925b503d661"],"newest_ritm":"RITM0010011"}
+
+

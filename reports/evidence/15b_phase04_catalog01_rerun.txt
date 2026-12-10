@@ -1,0 +1,13 @@
+﻿
+CATALOG-01 current application BEFORE: 35f8e15683a85310e1615529feaad35a
+CATALOG-01 current application for writes: global
+CATALOG-01 item sys_id=6632da1993815b10be68f925b503d633 scope=global flow_designer_flow=Continuity – Absence Request
+CATALOG-01 records not Global at check: none | old-scope update_xml created during run: 0
+CATALOG-01 sc_cat_item: created 0 / updated 0 / unchanged 1
+CATALOG-01 item_option_new: created 0 / updated 0 / unchanged 6
+CATALOG-01 question_choice: created 0 / updated 0 / unchanged 6
+CATALOG-01 catalog_script_client: created 0 / updated 4 / unchanged 0
+CATALOG-01 current application AFTER: session 390eda637d014c12a7a5b91fb66cb93d / saved preference 
+390eda637d014c12a7a5b91fb66cb93d
+
+

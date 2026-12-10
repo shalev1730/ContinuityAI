@@ -1,0 +1,10 @@
+﻿
+PROBE {"at":"2026-12-08 14:48:39","req":{"number":"REQ0010013","sys_id":"f5ef8b51930d5b10be68f925b503d6a1","request_sta
+te":"closed_incomplete","active":"0"},"ritm":{"number":"RITM0010013","sys_id":"b1ef8b51930d5b10be68f925b503d6a2","state
+":"Closed Incomplete","active":"0","stage":"request_approved","vars":{"absent_user":"ליאור כהן 
+","dept_head":"","start":"2027-02-10","end":"2027-02-08","reason":"vacation","description":"R3 server date validation 
+(end before start)"}},"approvals":[],"flow":[{"sys_id":"c2efcb51570d5b1019e76cead5029164","name":"Continuity – Absence 
+Request","state":"COMPLETE","actions":[]}],"cards":[],"log":[],"notes":["2026-12-08 14:47:01 תאריך הסיום אינו יכול 
+להיות לפני תאריך ההתחלה"],"tasks":[]}
+
+

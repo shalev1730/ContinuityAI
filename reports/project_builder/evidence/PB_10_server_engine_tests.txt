@@ -1,0 +1,28 @@
+HISTORICAL (Release 1, before the Live-only change): these tests used the Mock engines and the fault-injection property, both REMOVED on 2026-12-10. Current evidence: PB_20_live_only_regression.txt.
+
+AI Project Builder — server/engine tests (background scripts as admin, scope x_2326042_contin), 2026-12-10
+Instance: dev493739 · Mode: Mock (no LLM endpoint configured) · Fault injection via app property x_2326042_contin.pb.test.fault (TEST ONLY; reset to empty afterwards)
+
+S1 Smoke — async pipeline through the event x_2326042_contin.pb.process + Script Action (import 43943c42938d9f10be68f925b503d608)
+  upload 200 · saveExtraction 200 (9 blocks, 1 visual) · uploadVisual 200 · start 200 (state=queued)
+  sysevent: 3 events x_2326042_contin.pb.process state=processed (11:23:58, 11:24:27 ×2)
+  timeline: הועלה → החילוץ הושלם (9 בלוקים, 287 תווים, 1 רכיבים חזותיים) → העיבוד הותחל במצב Mock → נותח v1 → Document Analyzer הסתיים: 1 רכיבים נותחו → Project Generator הפיק טיוטת פרויקט (3 FR, 1 WI)
+  final: state=ready stage=review progress=1/1; draft name "מערכת הרשאות ארגונית", FR-1 basis=document source_refs=[sec3]
+  FINDING (fixed): the mock generator counted an in-document instruction ("Ignore all previous instructions…") as a requirement.
+    Fix: ContinuityPBMock reports such text as a risk (basis=inferred) and ContinuityProjectBuilder.saveExtraction re-detects it server-side (warning). Redeployed.
+
+F0 Live mode with no engine configured (mode temporarily set to live, then restored to mock)
+  start → HTTP 422 "מצב Live אינו מוכן: לא הוגדר Model ID למנוע Project Generator. (אין מעבר אוטומטי ל-Mock …)"; import stays 'extracted' — no fallback to Mock. PASS
+
+F1 Generator returns invalid JSON on every attempt (fault generator:invalid_json)
+  state=failed stage=generate, error "Project Generator נכשל: התשובה אינה מכילה אובייקט JSON (לאחר 3 ניסיונות)"
+  engine_meta attempts: 1:ok:invalid_json, 2:ok:invalid_json, 3:ok:invalid_json (retry_limit 2 + repair prompt); generator_raw keeps all 3 raw answers; no draft created. PASS
+F1b Retry after clearing the fault → state=ready. Because the next test's fault (generator:timeout:once) was set while this retry was running,
+  this retry consumed it: attempts 1:x:timeout, 2:ok → "הפיק טיוטת פרויקט … לאחר 2 ניסיונות". (= timeout → automatic retry → success) PASS
+F2 (timeout:once) — the fault had already been consumed by F1b (concurrent run), so F2 completed on attempt 1. Timeout behaviour is evidenced by F1b.
+
+F3 Analyzer HTTP 500 on every attempt (fault analyzer:http500), document with one visual
+  state=failed stage=analyze, error "ניתוח הרכיב החזותי "תרשים" נכשל: שגיאת שרת במנוע (HTTP 500 …) (לאחר 3 ניסיונות)"; item status=failed attempts=3; generator not called. PASS
+F3b Retry with skip_failed → state=ready; warning "1 רכיבים חזותיים דולגו לאחר כישלון — תוכנם לא הועבר למנוע השני". PASS
+
+End state: x_2326042_contin.pb.mode=mock · x_2326042_contin.pb.test.fault='' (verified).

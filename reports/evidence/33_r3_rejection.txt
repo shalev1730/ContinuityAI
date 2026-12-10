@@ -1,0 +1,13 @@
+﻿
+PROBE {"at":"2026-12-08 14:50:07","req":{"number":"REQ0010014","sys_id":"56ef0f51930d5b10be68f925b503d664","request_sta
+te":"closed_rejected","active":"0"},"ritm":{"number":"RITM0010014","sys_id":"12ef0f51930d5b10be68f925b503d665","state":
+"Closed Incomplete","active":"0","stage":"request_approved","vars":{"absent_user":"איציק מור 
+","dept_head":"","start":"2027-02-01","end":"2027-02-02","reason":"training","description":"R3 rejection test"}},"appro
+vals":[{"sys_id":"3eef0f51930d5b10be68f925b503d63d","approver":"cai.maya","state":"rejected","updated_by":"cai.maya","u
+pdated":"2026-12-08 14:49:38"}],"flow":[{"sys_id":"e6ef0f51010d5b102d5381eb3f5feda4","name":"Continuity – Absence 
+Request","state":"COMPLETE","actions":[]}],"cards":[],"log":["2026-12-08 14:49:38 | approval_decision | success |  | 
+cai.itzik | cai.maya | e48017d1930d5b10be68f925b503d675 | "],"notes":["2026-12-08 14:47:03 מאיה לוי  requested to 
+approve task","2026-12-08 14:49:38 System Administrator rejected the task by impersonating מאיה לוי ","2026-12-08 
+14:49:39 הבקשה נדחתה"],"tasks":[]}
+
+

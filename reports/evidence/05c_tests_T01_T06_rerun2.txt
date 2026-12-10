@@ -1,0 +1,12 @@
+﻿### CAI-T01 (rerun 2)
+OK   7 tables
+OK   action_log has 16 own fields (expected 16)
+OK   report_type = work/freeze/absence
+OK   outcome = success/blocked/failed
+### CAI-T06 (rerun 2)
+OK   one item
+OK   item in Global
+OK   flow_designer_flow bound
+OK   4 mandatory variables
+OK   exactly 4 variables
+OK   exactly the 6 reasons

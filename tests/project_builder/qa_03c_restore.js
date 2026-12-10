@@ -1,0 +1,4 @@
+function setProp(n, v) { var g = new GlideRecord('sys_properties'); if (g.get('name', n)) { g.setValue('value', v); g.update(); } }
+setProp('x_2326042_contin.pb.analyzer.alias', 'Continuity PB – Document Analyzer'); setProp('x_2326042_contin.pb.analyzer.model', '');
+setProp('x_2326042_contin.pb.generator.alias', 'Continuity PB – Project Generator'); setProp('x_2326042_contin.pb.generator.model', '');
+['analyzer', 'generator'].forEach(function (e) { gs.info('NOW ' + e + ' alias=' + gs.getProperty('x_2326042_contin.pb.' + e + '.alias') + ' model=[' + gs.getProperty('x_2326042_contin.pb.' + e + '.model') + ']'); });

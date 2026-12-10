@@ -1,0 +1,49 @@
+Final Pre-Freeze — HF-10 alert lifecycle, 2026-12-09 ~13:40–13:55 local. Isolated: cai.shira absence 2027-06-20..24
+(REQ/RITM0010047 ordered as cai.shira through the catalog REST API, approved by cai.maya through C-09; closed complete,
+no items, absence cards Sun–Thu 8). Tasks created afterwards as admin (fixture): PRJTASK002050 (A, shira 8 h Sun 4 / Mon 4)
+and PRJTASK002051 (B, shira 6 h Tue 3 / Wed 3). Business actions as cai.maya (impersonated session, REST contract).
+
+Code finding (Codex PF-06B): CONFIRMED. C-07 hid new_task_absent as soon as ANY allocation_approved/success row existed for
+the task + employee — also when execution then failed / was blocked, and also when new hours were added after a successful
+transfer. Fixed: the alert is shown while the work is live (U-1: absent EWT planned > 0) and labelled by the real state of the
+latest decision; it disappears only when the hours were actually moved.
+
+Step                                             | item (C-16)                  | maya's alert for shira (C-07)
+-------------------------------------------------|------------------------------|---------------------------------------------
+0 new tasks A, B                                 | A 8h pending, B 6h pending   | A pending, B pending
+F1 A: decision lior 8, fault armed on lior row   | A 8h failed                  | A failed "ביצוע ההחלפה נכשל: … — נדרשת החלטה חדשה"
+   C-12 answer: ok=false "ההחלפה נשמרה אך הביצוע נכשל"
+F2 A: decision daniel 4 + lior 4 (lior fails)    | A 4h failed (remaining 4)    | A failed (still shown)
+   read-back: shira EWT 4 (Mon 4→0, latest-first), daniel EWT 4 (R, new), lior restored (no EWT), RP 8
+   fault switch OFF (property back to "")
+F3 A: new decision lior 4                        | A not listed (covered)       | A removed
+   C-12: ok=true "ההחלפה אושרה ובוצעה"
+F4 replay F3 (same request_id hf10-f3)           | —                            | "הביצוע כבר הושלם", no extra transfer row
+D  B: approved decision, execution not run yet   | B 6h decided "ממתין לביצוע"  | B decided "ההחלפה אושרה והביצוע בתהליך"
+   (TEST-HF10_decided_blocked.js 'decide': the same allocation_approved row C-12 writes, without executing;
+    BEFORE the fix this alert disappeared at this point)
+BK B: manager changes shira Tue 3→4, engine runs | B 7h blocked                 | B blocked "ביצוע ההחלפה נחסם: השעות המתוכננות … — נדרשת החלטה חדשה"
+B2 B: new decision or 7                          | B not listed                 | B removed
+N1 A: 2 new hours added to shira (Thu 2)         | A 2h pending "נוספו שעות לאחר ההחלפה הקודמת" | A pending "נוספו שעות לאחר ההחלפה הקודמת — נדרשת החלטה חדשה"
+N2 A: decision daniel 2                          | A not listed                 | 0 alerts for shira
+
+Final read-back (admin):
+A: shira=0, lior=4(R), daniel=6(R, same EWT/card as F2: 4→6); cards lior Sun 4, daniel Sun 6, shira 0; RP 10 (8 + 2 new)
+B: or=7(R), shira=0; cards or Sun 7, shira 0; RP 7
+Transfer rows for shira's items: success lior 4 (f3), success daniel 4 (f2), success or 7, success daniel 2, failed lior ×2 —
+no duplicate success row per decision (keys xfer:<decision>:<user>).
+
+Action Log (run manual:<shira>:20261209, oldest → newest; keys shortened):
+35bae369 exec_claim success claim:71bae3 | 35bae369 transfer_hours failed xfer-fail (fault) | 3dbae369 exec_item failed
+71bae369 allocation_approved success alloc:…:hf10-f1
+58ca2b29 exec_claim success | 98ca2769 transfer_hours success daniel | 98ca2b29 allocation_approved success hf10-f2
+50ca2769 exec_item failed "… | הושלמו קודם: דניאל אלון" | 58ca2769 transfer_hours failed lior
+41eaab69 exec_item success | 81eaab69 handover_summary | 85eaab69 exec_claim | 89eaab69 transfer_hours success lior | f8ea6b69 allocation_approved hf10-f3
+cc0baf69 allocation_approved BLOCKED (test script, first try validated as admin — not a success row, no effect)
+3e0b23a9 allocation_approved success hf10-test-decided2 (approved_by=admin, test fixture) | d61ba3a9 exec_item blocked
+542be3a9 exec_claim | 582be3a9 exec_item success | 902be3a9 transfer_hours success or | 942be3a9 allocation_approved hf10-b-retry | 982be3a9 handover_summary
+003b67a9 transfer_hours success daniel | 083b67a9 handover_summary | 0c3b67a9 allocation_approved hf10-n2 | c43b67a9 exec_item success | c83b67a9 exec_claim
+
+Also added: C-12 answers 409 while the previous decision of the item is being executed (claimed, no result, < 10 min);
+an older claim without a result is treated as a broken run so the item is never locked forever (not reproducible without
+a crash mid-execution — code + reasoning only).

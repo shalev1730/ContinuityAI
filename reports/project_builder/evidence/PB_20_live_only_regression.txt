@@ -1,0 +1,91 @@
+AI Project Builder — Live-only release, regression evidence (2026-12-10, instance dev493739, scope x_2326042_contin)
+Restore point: backups_continuity\before_pb_live_20261210_1407 (1,055 files) · install rollback context ba9f78ca93cd9f10be68f925b503d62a
+Model connection details have NOT been supplied → every Live model call test is BLOCKED (no Live PASS is claimed).
+
+== Package diff before install (dist/app vs restore point) ==
+old=679 new=678 files. Records removed (moved to author_elective_update = DELETE on install), all Mock-only:
+  sys_script_include dc54d72d19844217b4069778e6c2daa9  ContinuityPBMock
+  sys_module        c922d5d0d446477d8c7d4a63c17c2d2d  (code module of ContinuityPBMock — Now.include content)
+  sys_properties    b9671f671cb349baaecfb98aca58f4c5  x_2326042_contin.pb.mode
+  sys_properties    e3d992c554914ae7a475d364ac7c88f4  x_2326042_contin.pb.test.fault
+No other record removed. Usage check before removal: ContinuityPBMock, pb.mode, pb.test.fault, _fault, _mockChat were referenced only by
+ContinuityProjectBuilder / ContinuityLLM / PB client files. (ContinuityExecution's x_2326042_contin.test.fail_transfer belongs to the hours-transfer
+mechanism and was NOT touched.)
+
+== tests/project_builder/qa_01_live_only.js ==
+PASS R1.1 Mock script include removed :: ContinuityPBMock rows=0
+PASS R1.2 mode / fault properties removed :: pb.mode=null pb.test.fault=null
+PASS R1.3 LLM client has no mode / fault switch :: mode=undefined _fault=undefined
+PASS R1.4 context exposes no mode :: keys=user,can_use,is_admin,engines,groups,limits
+PASS R1.5 saveSettings ignores a mode value :: status=200 keys=engines
+PASS R2 no simulated-answer path in the deployed scripts :: hits=
+PASS R3.1 settings: both engines with config/connection/readiness :: analyzer.alias=Continuity PB – Document Analyzer generator.alias=Continuity PB – Project Generator
+PASS R3.2 analyzer saved independently :: analyzer=qa-vision-model/90000 generator=''/240000
+PASS R3.3 absolute endpoint rejected (URL only via alias) :: status=422
+PASS R3.4 analyzer settings restored :: model=''
+PASS R3.5 connection test of an unconfigured engine names the problem :: לא הוגדר Model ID למנוע Project Generator
+PASS R4 text-only document: only Project Generator is required :: 422 לא ניתן להתחיל את העיבוד: לא הוגדר Model ID למנוע Project Generator. המסמך ותוצרי החילוץ נשמרו — ניתן להתחיל שוב לאחר השלמת הגדרת המנוע.
+PASS R5.1 document with visuals: both engines named :: 422 לא ניתן להתחיל את העיבוד: לא הוגדר Model ID למנוע Document Analyzer · לא הוגדר Model ID למנוע Project Generator. …
+PASS R5.2 nothing started, document + extraction + image kept :: state=extracted blocks=2 attachments=2
+PASS R5.3 no answer was produced :: draft=no
+PASS R5.4 refusal recorded in the import timeline
+PASS R6 legacy test-engine import blocked (preview/create/save) :: preview=409 create=409 save=409 (smoke_pb.txt)
+
+== tests/project_builder/qa_02_transport_errors.js (REAL network calls, no configuration used) ==
+PASS T1 unresolvable host → network error, no answer :: network: שגיאת תקשורת למנוע (… java.net.UnknownHostException: pb-qa-unreachable.invalid) · 349 ms
+PASS T2 HTTP 401 → http error with status :: status=401 · המנוע החזיר HTTP 401: User is not authenticated
+PASS T3 non-OpenAI (HTML) answer → protocol/http error, no answer :: status=200 · protocol: תשובת השרת אינה בפורמט OpenAI-compatible (לא JSON)
+PASS T4 no response within the timeout → timeout/network error :: network: … java.net.ConnectException: Connection refused · 4115 ms
+     NOTE: the platform refused the connection (network error) before the 5 s timeout, so the "timeout" classification itself was not observed
+     on a real socket here; it is covered by P4 below (isolated) and by the HTTP 408/504 + exception-message rules in ContinuityLLM._post.
+
+== End-to-end fixture attempt (qa_03a / qa_03_fixture_global) ==
+Creating a QA HTTP connection from a script is refused by the platform (Business Rule "Verify Connection and Alias Match"); the alias insert
+was also refused. Nothing was left behind (QA alias rows = 0); engine properties were restored (qa_03c_restore.js: aliases = product aliases,
+model IDs empty). Side result: with a non-existent alias configured, start → 422 "לא נמצא Connection & Credential Alias למנוע …" (both engines named).
+
+== tests/project_builder/qa_03_pipeline_failures.js (QA ONLY: LLM client replaced inside the test runtime by failure stubs) ==
+PASS P1 analyzer communication failure → failed (stage analyze), engine named :: Document Analyzer נכשל בניתוח הרכיב החזותי "תרשים": שגיאת תקשורת למנוע (…) (לאחר 3 ניסיונות). הרכיבים שכבר נותחו נשמרו.
+PASS P1 retried retry_limit+1 times, no result invented :: v1 attempts=3 result=null generator calls=0 v2=pending
+PASS P2 retry re-runs the failed stage; document, extraction and images kept :: attempts=2 blocks=2 attachments=3
+PASS P3 invalid JSON from Project Generator → repair retries → failed, no draft :: attempts=3 · Project Generator נכשל: התשובה אינה מכילה אובייקט JSON (לאחר 3 ניסיונות). המסמך ותוצרי הניתוח נשמרו — ניתן לנסות שוב.
+PASS P4 timeout → failed with reason, warning about skipped visuals kept :: Project Generator נכשל: פג הזמן לתשובת המודל (QA) (לאחר 3 ניסיונות). …
+PASS P5 real retry while engine not configured → 422, nothing lost :: 422 · לא ניתן לנסות שוב: לא הוגדר Model ID למנוע Project Generator. …
+PASS P6 never reported success :: draft=no state=failed
+
+== Existing system (baseline snapshot of 2026-12-10 10:56 vs now) ==
+Identical: all 13 pre-existing Script Includes (same length + hash: ContinuityAccess, AgentRunner, AgentTools, Capacity, CatalogAjax, Contract,
+Coverage, Dates, Execution, FlowSupport, Status, Store, WorkGuard); all 18 Business Rules (same names / tables / active); project_task dictionary;
+employee_work_time = 86; time_card = 141; employee_profile = 11.
+Changed counts — NOT made by this work (inspected, left untouched):
+  project_task 39→41 and resource_plan 39→41: PRJTASK002059 (11:47) and PRJTASK002060 (11:52) created by admin through AI Project Builder
+  (imports "אפיון טופס פתיחת פניה ציד חדש.docx", "אפיון בקשות API - רשימה אחרונה.docx", processed with the former test engine) + their AUTO-RP plans.
+  action_log 341→347: the 4 pb_create_claim / pb_create_project rows of those creations + maya's scan_items / match_candidates (11:23).
+Only new properties: x_2326042_contin.pb.{analyzer|generator}.* (engine settings).
+
+== tests/project_builder/qa_04_acl_impersonation_global.js + qa_04b_acl_owner_control_global.js (server impersonation, global scope, GlideRecordSecure) ==
+(first run counted hasNext(), which GlideRecordSecure does not filter → false FAIL; corrected to next(), results below)
+PASS A0 impersonation available in this context :: user=cai.or
+PASS A1 maya/or/itzik: foreign import row not readable :: visible=false rows=0 foreign_rows=0
+PASS A2 maya/or/itzik: foreign import attachments (source document, images) not readable :: visible_rows=0
+PASS A3 maya/or/itzik: cannot write a foreign import :: canWrite=false
+PASS A4 create ACL: maya=true, or=true, itzik=false (work managers only)
+PASS A5 owner cannot delete an import (no delete ACL)
+PASS A6 owner (maya) reads her import and its source document :: row=true attachments=1   (QA import 603001ce…; owner set to maya temporarily, restored=true)
+PASS A7 another user (itzik) does not see it :: row=false attachments=0
+
+== Static check (source + build) ==
+src: no ContinuityPBMock, _mockChat, pb.mode, pb.test.fault. Remaining "mock" strings are intentional: the historical mode choice in
+project-builder.now.ts, the legacy guard in ContinuityProjectBuilder (_legacy / legacy flag), and the SDK key registry src/fluent/generated/keys.ts
+(SDK-managed; keeps the IDs of deleted records). ContinuityExecution's test.fail_transfer = hours transfer, untouched.
+dist (built package): no ContinuityPBMock / _mockChat / pb.test.fault / cai-pb-mockbar / cai-pb-mode.
+
+== QA records left on the instance (owned by admin, staging table only, no project created) ==
+603001ce93cd9f10be68f925b503d658 QA_R4_text_only.md (extracted) · f83001ce93cd9f10be68f925b503d667 QA_R5_with_visual.md (extracted)
+a36089ce93cd9f10be68f925b503d681 QA_E2E_unreachable.md (extracted) · 4ff08dce93cd9f10be68f925b503d652 QA_pipeline_failures.md (failed)
+
+== BLOCKED ==
+L1 Live Document Analyzer call · L2 Live Project Generator call · L3 Live end-to-end creation (A–E demo docs) · L4 Live connection test success
+→ no model endpoint / key / model ID supplied.
+Browser UI checks of the Live-only screens (engine status bar, settings status, disabled start, legacy banner, RTL / dark) → browser pane
+not signed in (login.do, /api/now/ui/user/current_user = 401) during this run.

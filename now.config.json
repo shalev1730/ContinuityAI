@@ -1,0 +1,7 @@
+{
+    "scope": "x_2326042_contin",
+    "scopeId": "390eda637d014c12a7a5b91fb66cb93d",
+    "name": "Continuity AI",
+    "tsconfigPath": "./src/server/tsconfig.json",
+    "packageSourceCodeOnInstance": true
+}

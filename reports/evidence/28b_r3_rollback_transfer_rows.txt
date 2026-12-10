@@ -1,0 +1,22 @@
+﻿
+XFER [{"sys_id":"6acd031d93c95b10be68f925b503d61d","outcome":"failed","target":"cai.maya","key":"xfer-fail:a6cd031d93c9
+5b10be68f925b503d61d","error":"הזרקת כשל לבדיקה (x_2326042_contin.test.fail_transfer)","before":"{\"item_id\":\"manual:
+f2e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d\",\"task_sys_id\":\"db7c0bd593c95b10be68f925b503d69d\
+",\"absent\":{\"user\":\"f2e0965593815b10be68f925b503d68f\",\"ewt\":\"1f7c0bd593c95b10be68f925b503d6a0\",\"cards\":[{\"
+sys_id\":\"9f7c0bd593c95b10be68f925b503d6ae\",\"week_start\":\"2027-01-10\",\"h\":{\"sunday\":4,\"monday\":0,\"tuesday\
+":0,\"wednesday\":0,\"thursday\":0,\"friday\":0,\"saturday\":0}}]},\"replacement\":{\"user\":\"e6e0965593815b10be68f925
+b503d680\",\"ewt\":\"\",\"cards\":[]}}","after":"{\"restored\":true}"},{"sys_id":"e6cd031d93c95b10be68f925b503d608","ou
+tcome":"success","target":"cai.shira","key":"xfer:26cdcfd993c95b10be68f925b503d610:3ae0965593815b10be68f925b503d6a1","e
+rror":"","before":"{\"item_id\":\"manual:f2e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d\",\"task_sys
+_id\":\"db7c0bd593c95b10be68f925b503d69d\",\"absent\":{\"user\":\"f2e0965593815b10be68f925b503d68f\",\"ewt\":\"1f7c0bd5
+93c95b10be68f925b503d6a0\",\"cards\":[{\"sys_id\":\"9f7c0bd593c95b10be68f925b503d6ae\",\"week_start\":\"2027-01-10\",\"
+h\":{\"sunday\":4,\"monday\":0,\"tuesday\":0,\"wednesday\":0,\"thursday\":0,\"friday\":0,\"saturday\":0}}]},\"replaceme
+nt\":{\"user\":\"3ae0965593815b10be68f925b503d6a1\",\"ewt\":\"\",\"cards\":[]}}","after":"{\"item_id\":\"manual:f2e0965
+593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d\",\"task_sys_id\":\"db7c0bd593c95b10be68f925b503d69d\",\"dec
+ision_id\":\"26cdcfd993c95b10be68f925b503d610\",\"hours\":4,\"days\":[{\"date\":\"2027-01-11\",\"hours\":4}],\"absent\"
+:{\"user\":\"f2e0965593815b10be68f925b503d68f\",\"ewt\":\"1f7c0bd593c95b10be68f925b503d6a0\",\"cards\":[{\"sys_id\":\"9
+f7c0bd593c95b10be68f925b503d6ae\",\"week_start\":\"2027-01-10\",\"h\":{\"sunday\":4,\"monday\":0,\"tuesday\":0,\"wednes
+day\":0,\"thursday\":0,\"friday\":0,\"saturday\":0}}]},\"replacement\":{\"user\":\"3ae0965593815b10be68f925b503d6a1\",\
+"ewt\":\"6acd031d93c95b10be68f925b503d600\","}]
+
+

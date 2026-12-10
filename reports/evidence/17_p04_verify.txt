@@ -1,0 +1,29 @@
+﻿
+VERIFY-04 PASS AC1 one item named בקשת היעדרות (1)
+VERIFY-04 PASS AC1 Global + active
+VERIFY-04 PASS AC1 in Service Catalog
+VERIFY-04 PASS AC2 none in the old scope
+VERIFY-04 PASS AC3 Submit, quantity + delivery hidden
+VERIFY-04 INFO AC4 flow_designer_flow = Continuity – Absence Request (bound by Phase 13 — preserved by user decision; 
+Phase 04 AC4 applies before Phase 13)
+VERIFY-04 PASS AC5 exactly 6 variables (6)
+VERIFY-04 PASS AC5 absent_user [absent_user | 100 | 8 | true | javascript:gs.getUserID() | false | שם היוזר הנעדר | 
+scope global]
+VERIFY-04 PASS AC5 dept_head [dept_head | 200 | 8 | false |  | true | מנהל המחלקה | scope global]
+VERIFY-04 PASS AC5 absence_reason [absence_reason | 300 | 5 | true |  | false | סיבת היעדרות | scope global]
+VERIFY-04 PASS AC5 start_date [start_date | 400 | 9 | true |  | false | תאריך התחלה | scope global]
+VERIFY-04 PASS AC5 end_date [end_date | 500 | 9 | true |  | false | תאריך סיום | scope global]
+VERIFY-04 PASS AC5 absence_description [absence_description | 600 | 2 | false |  | false | תיאור סיבת היעדרות | scope 
+global]
+VERIFY-04 PASS AC6 6 choices: vacation,sick_leave,reserve_duty,personal_leave,training,other
+VERIFY-04 PASS AC7 4 catalog client scripts: CCS-1 End not before start (onChange 9732da1993815b10be68f925b503d6e6, 
+ui_type 10, global); CCS-2 Block invalid date range (onSubmit, ui_type 10, global); CCS-3 Dept head on load (onLoad, 
+ui_type 10, global); CCS-4 Dept head on user change (onChange 4332da1993815b10be68f925b503d69f, ui_type 10, global)
+VERIFY-04 PASS AC8 ContinuityCatalogAjax client_callable=1 access=public
+VERIFY-04 PASS AC14 5 form client scripts in the app scope: CS-EP-1 Daily hours ceiling message ui_type=10; CS-EP-2 
+Daily hours ceiling block save ui_type=10; CS-EWT-1 Clear employee when replacement ui_type=10; CS-EWT-2 Clear 
+employee when resource pl ui_type=10; CS-PT-1 Project manager from assignment  ui_type=10
+VERIFY-04 INFO admin current application = 390eda637d014c12a7a5b91fb66cb93d (new scope = 
+390eda637d014c12a7a5b91fb66cb93d)
+
+

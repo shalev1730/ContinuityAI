@@ -1,0 +1,27 @@
+﻿### CAI-T01 (run as background script, admin)
+OK   7 tables
+FAIL skill has 2 fields
+FAIL employee_profile has 14 fields
+FAIL project_task has 3 fields
+FAIL resource_plan has 6 fields
+FAIL employee_work_time has 5 fields
+FAIL time_card has 12 fields
+FAIL action_log has 16 fields
+OK   report_type = work/freeze/absence
+OK   outcome = success/blocked/failed
+### CAI-T05 (run as background script, admin)
+OK   11 users with the role
+OK   11 profiles
+OK   6 tasks
+OK   6 resource plans
+OK   seed EWTs present (7 in CSV)
+OK   PRJTASK001247 planned 24
+OK   D=14 is a multiple of 7
+OK   every week_start is a Sunday
+### CAI-T06 (run as background script, admin)
+OK   one item
+OK   item in Global
+OK   flow_designer_flow bound
+OK   4 mandatory variables
+OK   exactly 4 variables
+FAIL 6 reasons

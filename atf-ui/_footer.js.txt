@@ -1,0 +1,4 @@
+﻿    } catch (e) { check(false, 'exception: ' + e); }
+    stepResult.setOutputMessage(msgs.join('\n'));
+    return ok;
+})(outputs, steps, params, stepResult, assertEqual);

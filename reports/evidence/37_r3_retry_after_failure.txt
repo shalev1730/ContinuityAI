@@ -1,0 +1,41 @@
+﻿
+MANUAL {"at":"2026-12-08 14:59:51","log":[{"at":"2026-12-08 14:37:10","type":"scan_items","outcome":"success","error":"
+","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"scan:manual:f2e0965593815b10be68f925b503d68f:2026
+1208:req-5d3f3986-ae1a-4af9-abbe-29505a98c721","sys_id":"46adcbd993c95b10be68f925b503d608","before_absent_cards":"","af
+ter_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:37:10","type":"match_candidates","outcome":"success","e
+rror":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"match:manual:f2e0965593815b10be68f925b503d
+68f:db7c0bd593c95b10be68f925b503d69d:02adcbd993c95b10be68f925b503d6c6","sys_id":"c2adcbd993c95b10be68f925b503d6c6","bef
+ore_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:37:45","type":"allocation_appro
+ved","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"alloc:manual:f2
+e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d:54a8b0fb-fb89-43da-a2f7-96e8eb8eb32e","sys_id":"26cdcfd
+993c95b10be68f925b503d610","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 
+14:37:45","type":"exec_item","outcome":"failed","error":"הזרקת כשל לבדיקה (x_2326042_contin.test.fail_transfer) | 
+הושלמו קודם: שירה בן דוד","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"item-x:aecd031d93c95b10be
+68f925b503d61d","sys_id":"62cd031d93c95b10be68f925b503d61e","before_absent_cards":"","after_absent_cards":"","after_rep
+_cards":""},{"at":"2026-12-08 14:37:45","type":"exec_claim","outcome":"success","error":"","target":"cai.lior","by":"ca
+i.maya","absence_ritm":"(empty)","key":"claim:26cdcfd993c95b10be68f925b503d610","sys_id":"e2cdcfd993c95b10be68f925b503d
+613","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:59:03","type":"scan_it
+ems","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"scan:manual:f2e
+0965593815b10be68f925b503d68f:20261208:req-c9862060-3fde-4d57-a2b1-f46ba1ea3bc5","sys_id":"eaa2139d930d5b10be68f925b503
+d6a4","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:59:03","type":"match_
+candidates","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"match:ma
+nual:f2e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d:2ea2139d930d5b10be68f925b503d6b2","sys_id":"eea2
+139d930d5b10be68f925b503d6b2","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 
+14:59:29","type":"exec_item","outcome":"success","error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)
+","key":"item:89c2d39d930d5b10be68f925b503d692","sys_id":"05c2d39d930d5b10be68f925b503d6ad","before_absent_cards":"","a
+fter_absent_cards":"","after_rep_cards":""},{"at":"2026-12-08 14:59:29","type":"handover_summary","outcome":"success","
+error":"","target":"cai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"handover:89c2d39d930d5b10be68f925b503d692
+","sys_id":"45c2d39d930d5b10be68f925b503d6af","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""},{"
+at":"2026-12-08 14:59:29","type":"allocation_approved","outcome":"success","error":"","target":"cai.lior","by":"cai.may
+a","absence_ritm":"(empty)","key":"alloc:manual:f2e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d:63968
+ad8-f5ec-42d0-9f45-713cecfe01fc","sys_id":"89c2d39d930d5b10be68f925b503d692","before_absent_cards":"","after_absent_car
+ds":"","after_rep_cards":""},{"at":"2026-12-08 14:59:29","type":"exec_claim","outcome":"success","error":"","target":"c
+ai.lior","by":"cai.maya","absence_ritm":"(empty)","key":"claim:89c2d39d930d5b10be68f925b503d692","sys_id":"c1c2d39d930d
+5b10be68f925b503d695","before_absent_cards":"","after_absent_cards":"","after_rep_cards":""}],"rp_planned":"8","ewt":["
+cai.daniel planned=4 replacement=1 05c2d39d930d5b10be68f925b503d696","cai.lior planned=0 replacement=0 
+1f7c0bd593c95b10be68f925b503d6a0","cai.shira planned=4 replacement=1 
+6acd031d93c95b10be68f925b503d600"],"work":["cai.shira week 2027-01-10 0/4/0/0/0 
+22cd031d93c95b10be68f925b503d602","cai.daniel week 2027-01-10 0/2/2/0/0 4dc2d39d930d5b10be68f925b503d697","cai.lior 
+week 2027-01-10 0/0/0/0/0 9f7c0bd593c95b10be68f925b503d6ae"],"newest_ritm":"RITM0010014"}
+
+

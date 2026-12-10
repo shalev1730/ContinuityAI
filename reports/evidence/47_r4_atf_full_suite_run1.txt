@@ -1,0 +1,110 @@
+﻿ATFRES
+SUITE CAI – Core status=failure success=16 failure=6 skipped=0 start=2026-12-09 07:10:30 end=2026-12-09 07:46:24
+TEST CAI-T01 success (8d01bae99389db10be68f925b503d61d)
+  step 1 success :: OK 7 tables OK skill has 2 own fields (expected 2) OK employee_profile has 14 own fields (expected 14) OK project_task has 3 own fields (expected 3) OK resource_plan has 6 own fields (expected 6) OK employee_work_time has 5 own fields (expected 5) OK time_card has 12 own fields (expected 12) OK action_log has 16 own fields (expected 16) OK report_type = work/freeze/absence OK outcome = success/blocked/failed Full logging from step execution: 23:10:32.915 Loading script: jasmine_lib/jasmine31.js 23:10:33.472 Successfully loaded jasmine_lib/jasmine31.js 23:10:33.601 Security restricted: Execute 
+TEST CAI-T02 success (0901bae99389db10be68f925b503d69d)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya reads 11 profiles (expected 11) Full logging from step execution: 23:10:35.813 Loading script: jasmine_lib/jasmine31.js 23:10:35.825 Successfully loaded jasmine_lib/jasmine31.js 23:10:35.930 AccessTerm: Slow ACL 75b9c6f615fa4b0ba8454babae9872bb for the path record/x_2326042_contin_employee_profile/read , time was: 22 
+  step 3 success :: Impersonated אור שלו 
+  step 4 success :: OK or reads 6 profiles (expected 6) Full logging from step execution: 23:10:36.501 Loading script: jasmine_lib/jasmine31.js 23:10:36.508 Successfully loaded jasmine_lib/jasmine31.js 
+  step 5 success :: Impersonated איציק מור 
+  step 6 success :: OK itzik reads 6 profiles (expected 6) Full logging from step execution: 23:10:37.125 Loading script: jasmine_lib/jasmine31.js 23:10:37.129 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T03 success (0d01bae99389db10be68f925b503d6a0)
+  step 1 success :: OK probe row for a QA user inserted Full logging from step execution: 23:10:38.499 Loading script: jasmine_lib/jasmine31.js 23:10:38.508 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: Impersonated איציק מור 
+  step 3 success :: OK itzik cannot read Action Log of a QA user Full logging from step execution: 23:10:39.136 Loading script: jasmine_lib/jasmine31.js 23:10:39.140 Successfully loaded jasmine_lib/jasmine31.js 23:10:39.198 AccessTerm: Slow ACL f3e0658c6e4a471eb405f93e5e78bb5f for the path record/x_2326042_contin_action_log/read , time was: 19 
+  step 4 success :: Impersonated מאיה לוי 
+  step 5 success :: OK maya (department head) can read it Full logging from step execution: 23:10:39.699 Loading script: jasmine_lib/jasmine31.js 23:10:39.705 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T04 success (0101bae99389db10be68f925b503d6a4)
+  step 1 success :: OK probe row for a QA user inserted Full logging from step execution: 23:10:41.344 Loading script: jasmine_lib/jasmine31.js 23:10:41.352 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: OK probe row exists OK admin canWrite=false OK admin canDelete=false Full logging from step execution: 23:10:41.605 Loading script: jasmine_lib/jasmine31.js 23:10:41.608 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated מאיה לוי 
+  step 4 success :: OK maya reads probe row OK maya canWrite=false OK maya canDelete=false Full logging from step execution: 23:10:42.100 Loading script: jasmine_lib/jasmine31.js 23:10:42.104 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T05 success (0501bae99389db10be68f925b503d6a7)
+  step 1 success :: OK 11 users with the role OK 11 profiles OK seed task PRJTASK001245 exists once OK seed task PRJTASK001245 has exactly one resource plan OK seed task PRJTASK001247 exists once OK seed task PRJTASK001247 has exactly one resource plan OK seed task PRJTASK001248 exists once OK seed task PRJTASK001248 has exactly one resource plan OK seed task PRJTASK001249 exists once OK seed task PRJTASK001249 has exactly one resource plan OK seed task PRJTASK001250 exists once OK seed task PRJTASK001250 has exactly one resource plan OK seed task PRJTASK001251 exists once OK seed task PRJTASK001251 has exactly o
+TEST CAI-T06 success (cd01bae99389db10be68f925b503d6b6)
+  step 1 success :: OK one item OK item in Global OK flow_designer_flow bound OK 4 mandatory variables OK exactly 6 variables OK dept_head is read only OK 4 catalog client scripts, UI Type All OK exactly the 6 reasons Full logging from step execution: 23:10:44.862 Loading script: jasmine_lib/jasmine31.js 23:10:45.405 Successfully loaded jasmine_lib/jasmine31.js 23:10:45.529 Security restricted: Read operation on table 'catalog_script_client' from scope 'Continuity AI' was granted and added to 'Continuity AI' cross scope privileges 23:10:45.603 [CacheFlushLog] event=sys_metadata_customization, count=1, ms=1009: Fl
+TEST CAI-T07 success (c101bae99389db10be68f925b503d6ba)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya isDeptHead OK today = system date Full logging from step execution: 23:10:47.210 Loading script: jasmine_lib/jasmine31.js 23:10:47.215 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated אור שלו 
+  step 4 success :: OK or isTeamLead only Full logging from step execution: 23:10:47.887 Loading script: jasmine_lib/jasmine31.js 23:10:47.890 Successfully loaded jasmine_lib/jasmine31.js 
+  step 5 success :: Impersonated איציק מור 
+  step 6 success :: OK itzik neither OK itzik manager cards null (D-7) Full logging from step execution: 23:10:48.399 Loading script: jasmine_lib/jasmine31.js 23:10:48.403 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T08 success (c501bae99389db10be68f925b503d6bd)
+  step 1 success :: Impersonated איציק מור 
+  step 2 success :: OK itzik sees no QA employees in C-03 (10 rows) Full logging from step execution: 23:10:50.359 Loading script: jasmine_lib/jasmine31.js 23:10:50.366 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated מאיה לוי 
+  step 4 success :: OK maya sees 15 RITMs (expected the 5 demo RITMs) Full logging from step execution: 23:10:52.101 Loading script: jasmine_lib/jasmine31.js 23:10:52.105 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T09 success (c901bae99389db10be68f925b503d6c0)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK RITM0010011 -> completed (completed) OK RITM0010011 summary has rows (2) OK RITM0010014 -> rejected (rejected) OK RITM0010013 -> rejected (rejected) OK no replacement decisions on closed requests (Phase 06 §3.2) Full logging from step execution: 23:10:54.416 Loading script: jasmine_lib/jasmine31.js 23:10:54.423 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated איציק מור 
+  step 4 success :: OK itzik -> RITM0010009 (noa, QA) = 403 (403) OK itzik -> RITM0010011 (lior, DEV) = 200 (200) Full logging from step execution: 23:10:55.528 Loading script: jasmine_lib/jasmine31.js 23:10:56.44 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T10 success (cd01bae99389db10be68f925b503d6c3)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya on daniel canScan OK maya on daniel canManualContinuty OK an employee of the maya department without relevant work exists (fae0965593815b10be68f925b503d6b9) OK maya on an employee with no work: canManualContinuty true OK C-16 empty state: 200, items [] (200) INFO no employee with relevant manual work right now — eligibility check covered by the empty state only Full logging from step execution: 23:10:57.770 Loading script: jasmine_lib/jasmine31.js 23:10:57.776 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated איציק מור 
+  step 4 success :: OK itzik on daniel: no buttons OK itzik on self: scan only OK itzik -> C-16 for daniel = 403 (403) OK itzik -> C-17 for daniel = 403 (403) Full logging from step execution: 23:10:58.691 Loading script: jasmine_lib/jasmine31.js 23:10:58.694 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T11 failure (c101bae99389db10be68f925b503d6c7)
+  step 1 failure :: Test timed out after 30000ms
+TEST CAI-T12 success (c501bae99389db10be68f925b503d6ca)
+  step 1 success :: UI test script passed
+TEST CAI-T13 failure (c901bae99389db10be68f925b503d6cd)
+  step 1 failure :: Line 44: Cannot read properties of undefined (reading 'sys_id')
+TEST CAI-T14 failure (cd01bae99389db10be68f925b503d6d0)
+  step 1 failure :: Line 49: Cannot read properties of undefined (reading 'find')
+TEST CAI-T15 failure (c101bae99389db10be68f925b503d6d4)
+  step 1 failure :: Line 49: Cannot read properties of undefined (reading 'find')
+TEST CAI-T16 failure (c501bae99389db10be68f925b503d6d7)
+  step 1 failure :: Line 44: Cannot read properties of undefined (reading 'sys_id')
+TEST CAI-T17 success (c901bae99389db10be68f925b503d6da)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK C-15 for daniel returns 200 OK daniel has current work OK no change in EWT / Time Card / Action Log counts (40,58,168) Full logging from step execution: 23:14:52.659 Loading script: jasmine_lib/jasmine31.js 23:14:53.198 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T18 success (cd01bae99389db10be68f925b503d6dd)
+  step 1 success :: OK lior has 16 planned hours on PRJTASK002013 (ATF week 2027-04-04) Full logging from step execution: 23:14:55.221 Loading script: jasmine_lib/jasmine31.js 23:14:55.229 Successfully loaded jasmine_lib/jasmine31.js 23:14:55.867 Slow business rule 'Run SLAs' on x_2326042_contin_project_task:<span class = "session-log-bold-text"> PRJTASK002013</span>, time was: 0:00:00.163 
+  step 2 success :: Impersonated ליאור כהן 
+  step 3 success :: OK order placed as cai.lior: REQ0010021 OK scenario RITM found by marker CAI-ATF-T18 Full logging from step execution: 23:14:56.699 Loading script: jasmine_lib/jasmine31.js 23:14:56.703 Successfully loaded jasmine_lib/jasmine31.js 23:14:56.751 Security restricted: Execute operation on API 'CartJS.orderNow' from scope 'Continuity AI' was granted and added to 'Continuity AI' cross scope privileges 23:14:56.880 [CacheFlushLog] event=sys_metadata_customization, count=1, ms=1955: Flushing catalog sys_metadata_customization 23:14:57.88 Security restricted: Execute operation on script include 'Servic
+  step 4 success :: UI test script passed
+TEST CAI-T19 success (c101bae99389db10be68f925b503d6e1)
+  step 1 success :: OK lior has 16 planned hours on PRJTASK002014 (ATF week 2027-04-04) Full logging from step execution: 23:18:38.328 Loading script: jasmine_lib/jasmine31.js 23:18:38.415 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: Impersonated ליאור כהן 
+  step 3 success :: OK order placed as cai.lior: REQ0010022 OK scenario RITM found by marker CAI-ATF-T19 Full logging from step execution: 23:18:39.209 Loading script: jasmine_lib/jasmine31.js 23:18:39.212 Successfully loaded jasmine_lib/jasmine31.js 23:18:39.756 [DEBUG] APPROVAL = not requested CHANGES = true 23:18:39.756 [DEBUG] CURRENT STAGE = requested 23:18:39.756 [DEBUG] DESIRED = requested 23:18:39.841 Complex type redefined: FlowDesigner:FDCollection 23:18:39.866 Not releasing expired mutex dd6dad02531530100f29ddeeff7b122910e276e593c9db10be68f925b503d672 acquired at null last touched at null 23:18:39.874 
+  step 4 success :: UI test script passed
+  step 5 success :: Impersonated מאיה לוי 
+  step 6 success :: OK T19 RITM found OK maya approved through C-09: {"ok":true,"message":"הבקשה אושרה"} Full logging from step execution: 23:22:47.346 Loading script: jasmine_lib/jasmine31.js 23:22:47.881 Successfully loaded jasmine_lib/jasmine31.js 23:22:48.510 Slow business rule 'Reduce request price - approval change' on sysapproval_approver:<span class = "session-log-bold-text"> Requested Item: RITM0010022</span>, time was: 0:00:00.134 23:22:48.829 Slow business rule 'Approval Events (Task)' on sysapproval_approver:<span class = "session-log-bold-text"> Requested Item: RITM0010022</span>, time was: 0:00:00.2
+  step 7 success :: UI test script passed
+  step 8 success :: OK freeze cards exactly on workdays with max_daily_hours: want={"2027-04-04":8,"2027-04-05":8,"2027-04-06":8,"2027-04-07":8,"2027-04-08":8} got={"2027-04-04":8,"2027-04-05":8,"2027-04-06":8,"2027-04-07":8,"2027-04-08":8} Full logging from step execution: 23:23:00.564 Loading script: jasmine_lib/jasmine31.js 23:23:01.112 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T20 success (c501bae99389db10be68f925b503d6e4)
+  step 1 success :: Impersonated איציק מור 
+  step 2 success :: OK order placed as cai.itzik: REQ0010023 OK scenario RITM found by marker CAI-ATF-T20 Full logging from step execution: 23:23:03.853 Loading script: jasmine_lib/jasmine31.js 23:23:03.859 Successfully loaded jasmine_lib/jasmine31.js 23:23:04.495 [DEBUG] APPROVAL = not requested CHANGES = true 23:23:04.495 [DEBUG] CURRENT STAGE = requested 23:23:04.495 [DEBUG] DESIRED = requested 23:23:04.583 Complex type redefined: FlowDesigner:FDCollection 23:23:04.610 Not releasing expired mutex dd6dad02531530100f29ddeeff7b1229b0e3bae993c9db10be68f925b503d65f acquired at null last touched at null 23:23:04.616
+  step 3 success :: UI test script passed
+  step 4 success :: Impersonated מאיה לוי 
+  step 5 success :: OK T20 RITM found OK maya rejected through C-09 Full logging from step execution: 23:24:46.629 Loading script: jasmine_lib/jasmine31.js 23:24:47.204 Successfully loaded jasmine_lib/jasmine31.js 23:24:47.936 Slow business rule 'Approval Events (Task)' on sysapproval_approver:<span class = "session-log-bold-text"> Requested Item: RITM0010023</span>, time was: 0:00:00.230 23:24:47.957 Queued flow event in NowMQ: contextId=55e33ee95fc9db10c5fd1d1beb9b8e74 eventName='flow.fire' eventId=d24432ad93c9db10be68f925b503d620 priority=5 cached=true 
+  step 6 success :: UI test script passed
+  step 7 success :: OK RITM closed (Closed Incomplete) OK REQ closed (Closed Incomplete) OK no Time Cards for the rejected RITM Full logging from step execution: 23:30:12.598 Loading script: jasmine_lib/jasmine31.js 23:30:13.144 Successfully loaded jasmine_lib/jasmine31.js 
+  step 8 success :: Impersonated מאיה לוי 
+  step 9 success :: OK C-08 uiPhase = rejected Full logging from step execution: 23:30:13.626 Loading script: jasmine_lib/jasmine31.js 23:30:13.630 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T21 failure (c901bae99389db10be68f925b503d6e7)
+  step 1 success :: OK lior has 16 planned hours on PRJTASK002016 (ATF week 2027-04-04) Full logging from step execution: 23:30:15.499 Loading script: jasmine_lib/jasmine31.js 23:30:15.508 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: Impersonated ליאור כהן 
+  step 3 success :: OK order placed as cai.lior: REQ0010025 OK scenario RITM found by marker CAI-ATF-T21 Full logging from step execution: 23:30:16.344 Loading script: jasmine_lib/jasmine31.js 23:30:16.347 Successfully loaded jasmine_lib/jasmine31.js 23:30:16.881 [DEBUG] APPROVAL = not requested CHANGES = true 23:30:16.881 [DEBUG] CURRENT STAGE = requested 23:30:16.882 [DEBUG] DESIRED = requested 23:30:16.977 Complex type redefined: FlowDesigner:FDCollection 23:30:17.29 Not releasing expired mutex dd6dad02531530100f29ddeeff7b122992853e21930ddb10be68f925b503d688 acquired at null last touched at null 23:30:17.43 Co
+  step 4 failure :: The test timed out because the max execution time (600 seconds) was reached while executing step 4 - 4 
+  step 5 skipped :: This step did not execute due to a failure in a previous step
+  step 6 skipped :: This step did not execute due to a failure in a previous step
+  step 7 skipped :: This step did not execute due to a failure in a previous step
+  step 8 skipped :: This step did not execute due to a failure in a previous step
+  step 9 skipped :: This step did not execute due to a failure in a previous step
+  step 10 skipped :: This step did not execute due to a failure in a previous step
+  step 11 skipped :: This step did not execute due to a failure in a previous step
+  step 12 skipped :: This step did not execute due to a failure in a previous step
+TEST CAI-T22 success (cd01bae99389db10be68f925b503d6ea)
+  step 1 success :: OK daniel has 16 planned hours on PRJTASK002017 (ATF week 2027-04-04) Full logging from step execution: 23:40:26.733 Loading script: jasmine_lib/jasmine31.js 23:40:27.266 Successfully loaded jasmine_lib/jasmine31.js 23:40:27.502 Slow business rule 'Run SLAs' on x_2326042_contin_project_task:<span class = "session-log-bold-text"> PRJTASK002017</span>, time was: 0:00:00.114 
+  step 2 success :: Impersonated דניאל אלון 
+  step 3 success :: OK order placed as cai.daniel: REQ0010026 OK scenario RITM found by marker CAI-ATF-T22 Full logging from step execution: 23:40:28.161 Loading script: jasmine_lib/jasmine31.js 23:40:28.164 Successfully loaded jasmine_lib/jasmine31.js 23:40:28.712 [DEBUG] APPROVAL = not requested CHANGES = true 23:40:28.712 [DEBUG] CURRENT STAGE = requested 23:40:28.713 [DEBUG] DESIRED = requested 23:40:28.810 Complex type redefined: FlowDesigner:FDCollection 23:40:28.837 Not releasing expired mutex dd6dad02531530100f29ddeeff7b122933d73ea5930ddb10be68f925b503d6c4 acquired at null last touched at null 23:40:28.84
+  step 4 success :: UI test script passed
+  step 5 success :: Impersonated מאיה לוי 
+  step 6 success :: OK T22 RITM found OK approved Full logging from step execution: 23:46:11.118 Loading script: jasmine_lib/jasmine31.js 23:46:11.621 Successfully loaded jasmine_lib/jasmine31.js 23:46:12.369 Slow business rule 'Approval Events (Task)' on sysapproval_approver:<span class = "session-log-bold-text"> Requested Item: RITM0010026</span>, time was: 0:00:00.227 23:46:12.391 Queued flow event in NowMQ: contextId=c0e7bea5710ddb105ee48b57239fd0e6 eventName='flow.fire' eventId=7f297ea9930ddb10be68f925b503d66b priority=5 cached=true 
+  step 7 success :: UI test script passed
+  step 8 success :: Impersonated מאיה לוי 
+  step 9 success :: OK uiPhase replacement_review (replacement_review) OK C-12 with 3 replacements rejected: ניתן לבחור עד 2 מחליפים, ללא כפילויות OK allocation_approved row with outcome=blocked logged OK no transfer_hours row OK no exec_claim row (blocked before execution) Full logging from step execution: 23:46:22.376 Loading script: jasmine_lib/jasmine31.js 23:46:22.930 Successfully loaded jasmine_lib/jasmine31.js 

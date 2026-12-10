@@ -1,0 +1,43 @@
+Final Pre-Freeze — review follow-up (2026-12-09 ~14:30 local): is_replacement and EWT re-assignment.
+Authenticated business sessions (identity read back before each block), Table API + Continuity contract, read-back after each call.
+
+FINDINGS (code review, before the fix)
+1. is_replacement: HF-08 gave managers write on EWT with no rule for this field.
+   - VAL-6 skips the team-membership check when the flag is set → a department head could allocate an employee of another team.
+   - C-13 grants the handover page to an EWT flagged as replacement → a flagged employee would see the task's handover
+     (description + full documentation timeline) without any approved replacement decision.
+   - No hours were moved by the flag (transfers come only from the engine), but the two effects above bypass the approval model.
+2. EWT re-assignment: nothing prevented changing employee / resource_plan on an EWT that already has Time Cards. VAL-2
+   ties each work card to its EWT's employee and task, so the cards would remain another person's / task's while ROL-1 credits
+   their hours to the new employee — a data mismatch.
+
+FIX (focused)
+- Field ACLs x_2326042_contin_employee_work_time.is_replacement write + create → false for business users (admin overrides).
+  The engine writes it with GlideRecord (Phase 11), unaffected.
+- SEC-1 (ContinuityWorkGuard): a non-engine, non-admin insert with the flag set, or an update that changes it, is rejected
+  ("סימון \"מחליף\" נקבע רק בתהליך ההחלפה המאושר").
+- VAL-10 (before update, everyone incl. admin): employee / resource_plan of an EWT cannot change once any Time Card points to it.
+  An EWT without cards can still be corrected. Package: +1 BR, +2 ACL, nothing removed (rollback context fc2bf7a593891f10be68f925b503d64a).
+
+TESTS (PRJTASK002044 plan, HF-08 test data)
+I1 cai.or POST EWT lior on the plan with is_replacement=true → 201, stored is_replacement=false (flag dropped)
+I2 cai.or POST EWT noa (QA, not a DEV member) with is_replacement=true → 403 (flag dropped → VAL-6)
+I3 cai.or PATCH shira's EWT is_replacement=true → 200, read-back is_replacement=false
+I4 cai.maya POST EWT noa (other team of her department) with is_replacement=true → 403 'VAL-6 EWT employee must be a team member'
+I5 cai.lior (has an EWT on the task, no transfer) GET C-13 → 403 "אין לך סיכום העברת אחריות במשימה זו"
+V1 cai.or PATCH itzik's EWT (3 cards) employee → or → 403 'VAL-10 …' | still itzik, same plan, planned 10
+V2 cai.or PATCH itzik's EWT resource_plan → PRJTASK002051's plan → 403 'VAL-10 …' | unchanged
+V3 admin PATCH itzik's EWT employee → or → 403 'VAL-10 …' | unchanged
+   cards unchanged: itzik/PRJTASK002044 weeks 6.6 (4/2), 13.6 (Tue 3), 20.6 (Thu 1)
+V4 cai.or PATCH the card-less EWT created in I1 employee lior → daniel → 200 (allowed: no cards)
+   (V1–V3 first attempts hit VAL-8 because the chosen target already had an EWT on the plan; repeated with targets without
+    one so VAL-10 is the rule that blocks.)
+Approved path (regression): cai.or created PRJTASK002057 (itzik 2 h, itzik absent 13–17.6.2027); cai.maya C-12 noa (QA, other
+team) 2 h → 200 "ההחלפה אושרה ובוצעה"; engine created noa's EWT with is_replacement=true (planned 2), itzik 0;
+cai.noa GET C-13 → 200, moved 2.
+Scan (read-only): 39 EWTs with is_replacement=true; 38 have a matching transfer_hours success row; the only one without is the
+seed demo record cai.itzik / PRJTASK001248 (created by admin from SEED-02 on 2026-12-08). No flag was set by a business user.
+
+POC LIMITATIONS (documented, not developed further): concurrent creation of duplicate EWT / work cards by two sessions at the
+same instant is guarded by VAL-8 / VAL-9 query checks, not by a unique index; C-13 keeps accepting a flag set by admin / seed
+(legacy demo record PRJTASK001248).

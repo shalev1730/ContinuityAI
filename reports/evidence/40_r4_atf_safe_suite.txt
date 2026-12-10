@@ -1,0 +1,51 @@
+﻿ATFRES
+SUITE CAI – Core (safe, server) status=success success=11 failure=0 skipped=0 start=2026-12-09 06:42:08 end=2026-12-09 06:42:39
+TEST CAI-T01 success (598a26259349db10be68f925b503d697)
+  step 1 success :: OK 7 tables OK skill has 2 own fields (expected 2) OK employee_profile has 14 own fields (expected 14) OK project_task has 3 own fields (expected 3) OK resource_plan has 6 own fields (expected 6) OK employee_work_time has 5 own fields (expected 5) OK time_card has 12 own fields (expected 12) OK action_log has 16 own fields (expected 16) OK report_type = work/freeze/absence OK outcome = success/blocked/failed Full logging from step execution: 22:42:10.733 Loading script: jasmine_lib/jasmine31.js 22:42:11.274 Successfully loaded jasmine_lib/jasmine31.js 22:42:11.421 Security restricted: Execute 
+TEST CAI-T02 success (958a26259349db10be68f925b503d69b)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya reads 11 profiles (expected 11) Full logging from step execution: 22:42:13.733 Loading script: jasmine_lib/jasmine31.js 22:42:13.740 Successfully loaded jasmine_lib/jasmine31.js 22:42:14.151 Time: 0:00:00.368 id: dev493739_1[glide.9] primary_hash=-1740593595 hash=-1740593595 M-sent: {node=dev493739001, gs=glide.scheduler.worker.6, tx=da8a22259349db10be68f925b503d6f4, hash=-1740593595} (connpid=39984) for: SELECT sys_script_include0.`name` FROM (sys_script_include sys_script_include0 INNER JOIN sys_metadata sys_metadata0 ON sys_script_include0.`sys_id` = sys_metadata0.`sys_id` ) WHERE s
+  step 3 success :: Impersonated אור שלו 
+  step 4 success :: OK or reads 6 profiles (expected 6) Full logging from step execution: 22:42:14.841 Loading script: jasmine_lib/jasmine31.js 22:42:14.844 Successfully loaded jasmine_lib/jasmine31.js 
+  step 5 success :: Impersonated איציק מור 
+  step 6 success :: OK itzik reads 6 profiles (expected 6) Full logging from step execution: 22:42:15.515 Loading script: jasmine_lib/jasmine31.js 22:42:15.519 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T03 success (598a26259349db10be68f925b503d69e)
+  step 1 success :: OK probe row for a QA user inserted Full logging from step execution: 22:42:17.175 Loading script: jasmine_lib/jasmine31.js 22:42:17.566 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: Impersonated איציק מור 
+  step 3 success :: OK itzik cannot read Action Log of a QA user Full logging from step execution: 22:42:18.201 Loading script: jasmine_lib/jasmine31.js 22:42:18.204 Successfully loaded jasmine_lib/jasmine31.js 22:42:18.289 AccessTerm: Slow ACL f3e0658c6e4a471eb405f93e5e78bb5f for the path record/x_2326042_contin_action_log/read , time was: 20 
+  step 4 success :: Impersonated מאיה לוי 
+  step 5 success :: OK maya (department head) can read it Full logging from step execution: 22:42:18.734 Loading script: jasmine_lib/jasmine31.js 22:42:18.738 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T04 success (1d8a26259349db10be68f925b503d6a1)
+  step 1 success :: OK probe row for a QA user inserted Full logging from step execution: 22:42:19.787 Loading script: jasmine_lib/jasmine31.js 22:42:19.796 Successfully loaded jasmine_lib/jasmine31.js 
+  step 2 success :: OK probe row exists OK admin canWrite=false OK admin canDelete=false Full logging from step execution: 22:42:20.44 Loading script: jasmine_lib/jasmine31.js 22:42:20.48 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated מאיה לוי 
+  step 4 success :: OK maya reads probe row OK maya canWrite=false OK maya canDelete=false Full logging from step execution: 22:42:20.541 Loading script: jasmine_lib/jasmine31.js 22:42:20.544 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T05 success (dd8a26259349db10be68f925b503d6a4)
+  step 1 success :: OK 11 users with the role OK 11 profiles OK seed task PRJTASK001245 exists once OK seed task PRJTASK001245 has exactly one resource plan OK seed task PRJTASK001247 exists once OK seed task PRJTASK001247 has exactly one resource plan OK seed task PRJTASK001248 exists once OK seed task PRJTASK001248 has exactly one resource plan OK seed task PRJTASK001249 exists once OK seed task PRJTASK001249 has exactly one resource plan OK seed task PRJTASK001250 exists once OK seed task PRJTASK001250 has exactly one resource plan OK seed task PRJTASK001251 exists once OK seed task PRJTASK001251 has exactly o
+TEST CAI-T06 success (918a26259349db10be68f925b503d6a8)
+  step 1 success :: OK one item OK item in Global OK flow_designer_flow bound OK 4 mandatory variables OK exactly 6 variables OK dept_head is read only OK 4 catalog client scripts, UI Type All OK exactly the 6 reasons Full logging from step execution: 22:42:23.32 Loading script: jasmine_lib/jasmine31.js 22:42:23.618 Successfully loaded jasmine_lib/jasmine31.js 22:42:23.720 Security restricted: Read operation on table 'catalog_script_client' from scope 'Continuity AI' was granted and added to 'Continuity AI' cross scope privileges 22:42:23.790 [CacheFlushLog] event=sys_metadata_customization, count=1, ms=1061: Flu
+TEST CAI-T07 success (558a26259349db10be68f925b503d6ab)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya isDeptHead OK today = system date Full logging from step execution: 22:42:25.317 Loading script: jasmine_lib/jasmine31.js 22:42:25.324 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated אור שלו 
+  step 4 success :: OK or isTeamLead only Full logging from step execution: 22:42:25.993 Loading script: jasmine_lib/jasmine31.js 22:42:25.996 Successfully loaded jasmine_lib/jasmine31.js 
+  step 5 success :: Impersonated איציק מור 
+  step 6 success :: OK itzik neither OK itzik manager cards null (D-7) Full logging from step execution: 22:42:26.485 Loading script: jasmine_lib/jasmine31.js 22:42:26.489 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T08 success (298a26259349db10be68f925b503d6ae)
+  step 1 success :: Impersonated איציק מור 
+  step 2 success :: OK itzik sees no QA employees in C-03 (9 rows) Full logging from step execution: 22:42:27.911 Loading script: jasmine_lib/jasmine31.js 22:42:27.922 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated מאיה לוי 
+  step 4 success :: OK maya sees 12 RITMs (expected the 5 demo RITMs) Full logging from step execution: 22:42:29.515 Loading script: jasmine_lib/jasmine31.js 22:42:29.523 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T09 success (e98a26259349db10be68f925b503d6b1)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK RITM0010011 -> completed (completed) OK RITM0010011 summary has rows (2) OK RITM0010014 -> rejected (rejected) OK RITM0010013 -> rejected (rejected) OK no replacement decisions on closed requests (Phase 06 §3.2) Full logging from step execution: 22:42:31.764 Loading script: jasmine_lib/jasmine31.js 22:42:31.770 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated איציק מור 
+  step 4 success :: OK itzik -> RITM0010009 (noa, QA) = 403 (403) OK itzik -> RITM0010011 (lior, DEV) = 200 (200) Full logging from step execution: 22:42:32.808 Loading script: jasmine_lib/jasmine31.js 22:42:32.812 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T10 success (ad8a26259349db10be68f925b503d6b4)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK maya on daniel canScan OK maya on daniel canManualContinuty OK an employee of the maya department without relevant work exists (fae0965593815b10be68f925b503d6b9) OK maya on an employee with no work: canManualContinuty true OK C-16 empty state: 200, items [] (200) INFO no employee with relevant manual work right now — eligibility check covered by the empty state only Full logging from step execution: 22:42:34.692 Loading script: jasmine_lib/jasmine31.js 22:42:35.294 Successfully loaded jasmine_lib/jasmine31.js 
+  step 3 success :: Impersonated איציק מור 
+  step 4 success :: OK itzik on daniel: no buttons OK itzik on self: scan only OK itzik -> C-16 for daniel = 403 (403) OK itzik -> C-17 for daniel = 403 (403) Full logging from step execution: 22:42:36.203 Loading script: jasmine_lib/jasmine31.js 22:42:36.207 Successfully loaded jasmine_lib/jasmine31.js 
+TEST CAI-T17 success (618a26259349db10be68f925b503d6b8)
+  step 1 success :: Impersonated מאיה לוי 
+  step 2 success :: OK C-15 for daniel returns 200 OK daniel has current work OK no change in EWT / Time Card / Action Log counts (30,44,112) Full logging from step execution: 22:42:38.196 Loading script: jasmine_lib/jasmine31.js 22:42:38.202 Successfully loaded jasmine_lib/jasmine31.js 

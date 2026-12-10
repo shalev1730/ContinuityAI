@@ -1,0 +1,10 @@
+﻿OK   7 tables
+OK   skill has 2 own fields (expected 2)
+OK   employee_profile has 14 own fields (expected 14)
+OK   project_task has 3 own fields (expected 3)
+OK   resource_plan has 6 own fields (expected 6)
+OK   employee_work_time has 5 own fields (expected 5)
+OK   time_card has 12 own fields (expected 12)
+OK   action_log has 16 own fields (expected 16)
+OK   report_type = work/freeze/absence
+OK   outcome = success/blocked/failed

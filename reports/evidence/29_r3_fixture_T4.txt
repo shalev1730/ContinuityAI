@@ -1,0 +1,5 @@
+﻿
+TESTDATA-R3 T4 task=PRJTASK002006 12dfc751930d5b10be68f925b503d6db rp=5edfc751930d5b10be68f925b503d6f8 (planned 8) 
+ewt=9adfc751930d5b10be68f925b503d6fa (planned 8) card=52dfc751930d5b10be68f925b503d6fe
+
+

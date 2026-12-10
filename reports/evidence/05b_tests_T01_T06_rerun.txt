@@ -1,0 +1,18 @@
+﻿### CAI-T01 (rerun after test fix)
+OK   7 tables
+OK   skill has 2 fields
+OK   employee_profile has 14 fields
+OK   project_task has 3 fields
+OK   resource_plan has 6 fields
+OK   employee_work_time has 5 fields
+OK   time_card has 12 fields
+FAIL action_log has 16 fields
+OK   report_type = work/freeze/absence
+OK   outcome = success/blocked/failed
+### CAI-T06 (rerun after test fix)
+FAIL one item
+FAIL item in Global
+FAIL flow_designer_flow bound
+FAIL 4 mandatory variables
+FAIL exactly 4 variables
+FAIL exactly the 6 reasons

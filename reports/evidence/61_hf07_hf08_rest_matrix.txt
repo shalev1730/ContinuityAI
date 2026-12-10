@@ -1,0 +1,58 @@
+Final Pre-Freeze — HF-07 / HF-08 server tests, 2026-12-09 ~13:20–13:35 local.
+Channel: ServiceNow Table API (/api/now/table/...) and the Continuity REST contract, called from the browser session of the
+named user (POST /api/now/ui/impersonate/<sys_id> + X-UserToken). Every call below was authenticated as that user — the
+identity was read back before each block (GET sys_user sys_id=javascript:gs.getUserID() → user_name). Not "User is not
+authenticated". Read-back after every write. Test week 2027-06-06 (isolated, "CAI-TEST HF8").
+
+Org (read): department SOW (head cai.maya); teams DEV (manager cai.or), QA (no manager), Integration. Outside groups: Hardware.
+
+--- setup as admin (HF-07 for admin) ---
+{"who":"201 admin","qa":201,"rpAuto":1,"rp":{"end_date":"2027-06-10","sys_id":"0479e36d93851f10be68f925b503d63e","assignment_group":"QA","start_date":"2027-06-06"},"ewt":201,"card":201,
+ "T":{"task":"c479e36d93851f10be68f925b503d63a","num":"PRJTASK002043","ewt":"90792b2593c51f10be68f925b503d61d","card":"d8792b2593c51f10be68f925b503d622"}}
+
+--- cai.or (team lead DEV) ---
+who: 201 cai.or
+A1 create task in DEV ............................. 201 PRJTASK002044
+A2 automatic Resource Plan ........................ count=1 group=DEV 2027-06-06..2027-06-10   (HF-07)
+A3 create task in QA (outside his team) ........... 403 aborted by Business Rule 'SEC-1 Work management scope guard (project task)' | created=0
+A4 EWT for cai.itzik (DEV) ........................ 201
+A5 EWT for cai.noa (QA) with is_replacement=true .. 403 aborted by 'SEC-1 … (employee work time)'
+A6 work card itzik Sun 4 / Mon 4 .................. 201 → rollup cai.itzik=8 RP=8
+A7 edit card Mon 4→2 .............................. 200 → cai.itzik=6 RP=6
+A8 card report_type=absence ....................... 403 aborted by 'SEC-1 … (time card)'
+A9/A10 PATCH EWT.planned_hours=99, RP.planned=50/actual=7 → 200/200 but values unchanged: cai.itzik=6 RP=6 (field ACL)
+A11 move task DEV→QA .............................. 403 aborted by 'SEC-1 … (project task)' | group still DEV
+A12 second employee cai.shira EWT + card Tue 3 .... 201/201 → cai.shira=3, cai.itzik=6, RP=9
+A13 re-assign shira's card to itzik's EWT (in scope, week 2027-06-13) → 200 → source cai.shira=0, target cai.itzik=9, RP=9
+A14 re-assign that card to noa's EWT on the QA task → 403 'SEC-1 … (time card)' | card still on itzik's EWT, totals unchanged
+A14b move EWT to the QA resource plan ............. 403 'SEC-1 … (employee work time)'
+A15 DELETE a work card ............................ 403 ACL Exception Delete Failed due to security constraints | still exists
+A16 edit noa's QA card ............................ 404 (not even readable for him — read ACL unchanged)
+
+--- cai.itzik (team member) ---
+B0 read PRJTASK002044 ............................. 200
+B1 create task .................................... 403 ACL Exception Insert Failed
+B2 edit his own work card ......................... 403 ACL Exception Update Failed | sunday still 4
+B3 create a work card ............................. 403 ACL Exception Insert Failed
+
+--- cai.maya (department head SOW) ---
+C1 create task in Integration (another team of her department) → 201 PRJTASK002047 | automatic RP=1, group=Integration, 2027-06-06..2027-06-10
+C2 create task in Hardware (outside the department) → 403 'SEC-1 … (project task)'
+C3 EWT for abel.tuter (no profile / outside the department) → 403 'SEC-1 … (employee work time)'
+C4 second EWT for cai.noa on the same QA plan ..... 201  ← duplicate allowed → FIXED with VAL-8 (below). The duplicate
+   test row eca9af2593c51f10be68f925b503d610 (planned 0) is kept (no deletion).
+C5 edit noa's QA card (QA is a team of her department) → 200 sunday=3
+C6 card report_type=freeze ........................ 403 'SEC-1 … (time card)'
+C7 PATCH EWT.planned_hours=40 ..................... 200, value unchanged (3)
+
+--- admin (comparison) ---
+D1 create task in Hardware ........................ 201 PRJTASK002049, automatic RP=1 (admin rights unchanged)
+D2 second Resource Plan for PRJTASK002044 ......... 403 Error during insert (unique index project_task) | plans=1
+Duplicate scan (read-only, whole instance): EWT 69 rows → 1 duplicate (the C4 test row only); work cards 71 → 0 duplicates.
+
+--- after VAL-8 / VAL-9 deploy (cai.maya) ---
+VAL-8 second EWT itzik on PRJTASK002044's plan .... 403 aborted by Business Rule 'VAL-8 One EWT per employee per resource plan'
+VAL-9 second work card itzik/week 2027-06-06 ....... 403 aborted by Business Rule 'VAL-9 One work card per EWT per week'
+new week 2027-06-20 card (Thu 1) .................... 201 (test card kept)
+
+Approval authority is unchanged by the table rights: see 63_integration (cai.or → C-12 / C-14 on the absent employee's item = 403 / canManual=false).

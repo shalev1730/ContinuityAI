@@ -1,0 +1,11 @@
+﻿
+
+TESTDATA-R3 T2 task=PRJTASK002004 e57cc7d593c95b10be68f925b503d61b rp=ad7cc7d593c95b10be68f925b503d61e (planned 6) 
+ewt=697cc7d593c95b10be68f925b503d65e (planned 6) card=e17cc7d593c95b10be68f925b503d661
+
+
+
+TESTDATA-R3 T3 task=PRJTASK002005 db7c0bd593c95b10be68f925b503d69d rp=df7c0bd593c95b10be68f925b503d69f (planned 8) 
+ewt=1f7c0bd593c95b10be68f925b503d6a0 (planned 8) card=9f7c0bd593c95b10be68f925b503d6ae
+
+

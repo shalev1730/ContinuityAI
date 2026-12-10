@@ -1,0 +1,53 @@
+﻿SEED-02 T=2026-12-08 (run date) | B=2026-11-26 | D=14 days | anchor day B+D=2026-12-10
+SEED-02 --- Counts (created / updated / unchanged) ---
+SEED-02 skill: 9 / 0 / 0
+SEED-02 employee_profile: 11 / 0 / 0
+SEED-02 project_task: 6 / 0 / 0
+SEED-02 resource_plan: 6 / 0 / 0
+SEED-02 employee_work_time: 7 / 0 / 0
+SEED-02 time_card: 8 / 0 / 0
+SEED-02 hours EWT (step 7): 0 / 7 / 0
+SEED-02 hours RP (step 7): 0 / 5 / 1
+SEED-02 Time Cards loaded: 8 (CSV work rows 8; HOLD work rows are loaded with zeroed days per rule 4)
+SEED-02 --- Skipped CSV rows (8) ---
+SEED-02 06_weekly_cards.csv row 9 [user_alias=daniel, task_or_request_alias=RITM001028, report_type=freeze, week_start=2026-11-22, sunday=, monday=, tuesday=, wednesday=, thursday=8, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 10 [user_alias=daniel, task_or_request_alias=RITM001028, report_type=freeze, week_start=2026-11-29, sunday=8, monday=8, tuesday=8, wednesday=8, thursday=, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 11 [user_alias=noa, task_or_request_alias=RITM001025, report_type=freeze, week_start=2026-11-22, sunday=, monday=, tuesday=, wednesday=, thursday=8, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 12 [user_alias=noa, task_or_request_alias=RITM001025, report_type=freeze, week_start=2026-11-29, sunday=8, monday=8, tuesday=, wednesday=, thursday=, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 13 [user_alias=shira, task_or_request_alias=RITM001019, report_type=absence, week_start=2026-11-22, sunday=, monday=, tuesday=, wednesday=8, thursday=8, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 14 [user_alias=shira, task_or_request_alias=RITM001019, report_type=absence, week_start=2026-11-29, sunday=8, monday=, tuesday=, wednesday=, thursday=, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 15 [user_alias=tamar, task_or_request_alias=RITM001021, report_type=absence, week_start=2026-11-29, sunday=8, monday=8, tuesday=8, wednesday=, thursday=, friday=, saturday=, reconciliation_note=requires verified approved RITM and comparison to Flow-generated cards] reason: freeze/absence deferred to portal scenario
+SEED-02 06_weekly_cards.csv row 16 [user_alias=yair, task_or_request_alias=RITM001022, report_type=absence, week_start=2026-12-06, sunday=, monday=8, tuesday=8, wednesday=, thursday=, friday=, saturday=, reconciliation_note=HOLD: RITM missing from requests fixture] reason: freeze/absence deferred to portal scenario (also HOLD)
+SEED-02 --- Zeroed days, HOLD work rows (3) ---
+SEED-02 06_weekly_cards.csv row 3 daniel / PRJTASK001245 / sunday 2026-11-22 (shifted 2026-12-06): 2 -> 0, reason: before planned_start 2026-11-23 (shifted 2026-12-07)
+SEED-02 06_weekly_cards.csv row 5 noa / PRJTASK001250 / sunday 2026-11-22 (shifted 2026-12-06): 3 -> 0, reason: before planned_start 2026-11-23 (shifted 2026-12-07)
+SEED-02 06_weekly_cards.csv row 6 omri / PRJTASK001250 / sunday 2026-11-22 (shifted 2026-12-06): 2 -> 0, reason: before planned_start 2026-11-23 (shifted 2026-12-07)
+SEED-02 --- Fields not written (no CSV column) ---
+SEED-02 skill.active: no column in 01_skills.csv; not written (dictionary default applies)
+SEED-02 employee_work_time.actual_hours: no column in 05_work_assignments.csv; not written (OI-03-3)
+SEED-02 --- Fields left empty ---
+SEED-02 resource_plan.actual_hours: no EWT actual_hours exist; empty (OI-03-3)
+SEED-02 project_task.project_manager empty (assignment_group has no manager): PRJTASK001250 (QA), PRJTASK001251 (Integration)
+SEED-02 --- planned_hours per EWT ---
+SEED-02 RP001247 / PRJTASK001247 / cai.lior: planned_hours=20
+SEED-02 RP001247 / PRJTASK001247 / cai.daniel: planned_hours=4
+SEED-02 RP001248 / PRJTASK001248 / cai.itzik: planned_hours=4
+SEED-02 RP001245 / PRJTASK001245 / cai.daniel: planned_hours=6
+SEED-02 RP001250 / PRJTASK001250 / cai.noa: planned_hours=9
+SEED-02 RP001250 / PRJTASK001250 / cai.omri: planned_hours=6
+SEED-02 RP001251 / PRJTASK001251 / cai.yair: planned_hours=24
+SEED-02 --- planned_hours per Resource Plan ---
+SEED-02 RP001247 / PRJTASK001247: planned_hours=24 (lior 20 + daniel 4)
+SEED-02 RP001245 / PRJTASK001245: planned_hours=6 (daniel 6) | CSV raw total 8 -> lower because of HOLD rule 4 (OI-03-2)
+SEED-02 RP001248 / PRJTASK001248: planned_hours=4 (itzik 4)
+SEED-02 RP001249 / PRJTASK001249: planned_hours=empty (no EWT)
+SEED-02 RP001250 / PRJTASK001250: planned_hours=15 (noa 9 + omri 6) | CSV raw total 20 -> lower because of HOLD rule 4 (OI-03-2)
+SEED-02 RP001251 / PRJTASK001251: planned_hours=24 (yair 24)
+SEED-02 --- Shifted scenario table (section 4.5), D=14 ---
+SEED-02 # | Employee | Base period | Shifted period | Purpose
+SEED-02 1 | cai.shira | 25/11/2026 – 29/11/2026 | 09/12/2026 – 13/12/2026 | completed
+SEED-02 2 | cai.tamar | 29/11/2026 – 01/12/2026 | 13/12/2026 – 15/12/2026 | completed
+SEED-02 3 | cai.omri | 07/12/2026 – 09/12/2026 | 21/12/2026 – 23/12/2026 | pending approval
+SEED-02 4 | cai.noa | 26/11/2026 – 30/11/2026 | 10/12/2026 – 14/12/2026 | replacement review
+SEED-02 5 | cai.daniel | 26/11/2026 – 02/12/2026 | 10/12/2026 – 16/12/2026 | replacement review
+SEED-02 L | cai.yair | 07/12/2026 – 08/12/2026 | 21/12/2026 – 22/12/2026 | live demo (Phase 16) | overlap with PRJTASK001251 window 13/12/2026 – 22/12/2026: YES

@@ -1,0 +1,15 @@
+﻿
+XFER [{"sys_id":"4dc2d39d930d5b10be68f925b503d6ac","outcome":"success","target":"cai.daniel","key":"xfer:89c2d39d930d5b
+10be68f925b503d692:36e0965593815b10be68f925b503d68c","error":"","before":"{\"item_id\":\"manual:f2e0965593815b10be68f92
+5b503d68f:db7c0bd593c95b10be68f925b503d69d\",\"task_sys_id\":\"db7c0bd593c95b10be68f925b503d69d\",\"absent\":{\"user\":
+\"f2e0965593815b10be68f925b503d68f\",\"ewt\":\"1f7c0bd593c95b10be68f925b503d6a0\",\"cards\":[{\"sys_id\":\"9f7c0bd593c9
+5b10be68f925b503d6ae\",\"week_start\":\"2027-01-10\",\"h\":{\"sunday\":4,\"monday\":0,\"tuesday\":0,\"wednesday\":0,\"t
+hursday\":0,\"friday\":0,\"saturday\":0}}]},\"replacement\":{\"user\":\"36e0965593815b10be68f925b503d68c\",\"ewt\":\"\"
+,\"cards\":[]}}","after":"{\"item_id\":\"manual:f2e0965593815b10be68f925b503d68f:db7c0bd593c95b10be68f925b503d69d\",\"t
+ask_sys_id\":\"db7c0bd593c95b10be68f925b503d69d\",\"decision_id\":\"89c2d39d930d5b10be68f925b503d692\",\"hours\":4,\"da
+ys\":[{\"date\":\"2027-01-11\",\"hours\":2},{\"date\":\"2027-01-12\",\"hours\":2}],\"absent\":{\"user\":\"f2e0965593815
+b10be68f925b503d68f\",\"ewt\":\"1f7c0bd593c95b10be68f925b503d6a0\",\"cards\":[{\"sys_id\":\"9f7c0bd593c95b10be68f925b50
+3d6ae\",\"week_start\":\"2027-01-10\",\"h\":{\"sunday\":0,\"monday\":0,\"tuesday\":0,\"wednesday\":0,\"thursday\":0,\"f
+riday\":0,\"saturday\":0}}]},\"replacement\":{\"user\":\"36e0965593815b10be68f925b503d68c\",\"ewt\":\"05"}]
+
+

@@ -1,0 +1,1 @@
+﻿R4T12B {"alloc_rows_same_request_id":"1","latest_decision_key":"dblclick row exists","transfers_for_latest_decision":1,"claims_for_latest_decision":"1","shira_ewt_on_task":"1","rp_planned_002008":"16","ritm0010019":"Closed Complete / closed_complete"}

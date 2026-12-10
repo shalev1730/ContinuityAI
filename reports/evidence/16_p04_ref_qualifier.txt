@@ -1,0 +1,9 @@
+﻿
+TEST-04 use_reference_qualifier=advanced attributes=ref_qual_elements=is_replacement;resource_plan
+TEST-04 query(is_replacement=false) = 
+active=true^RLQUERYsys_user_grmember.user,>=1,m2m^group=26e0965593815b10be68f925b503d634^ENDRLQUERY
+TEST-04 actual members of the plan group (DEV): cai.lior, cai.shira, cai.or, cai.daniel, cai.itzik, cai.maya
+TEST-04 is_replacement=false -> 6 users: cai.daniel, cai.shira, cai.or, cai.itzik, cai.maya, cai.lior
+TEST-04 is_replacement=true -> 652 users (active sys_user total 652)
+
+

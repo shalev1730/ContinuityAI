@@ -1,0 +1,10 @@
+﻿
+[now-sdk] Ran in scope 'x_2326042_contin'
+TEST-01 skill.name: PASS duplicate rejected (rows with value: 1 -> 1, insert returned null)
+TEST-01 employee_profile.employee: PASS duplicate rejected (rows with value: 1 -> 1, insert returned null)
+TEST-01 resource_plan.project_task: PASS duplicate rejected (rows with value: 1 -> 1, insert returned null)
+TEST-01 action_log.idempotency_key: PASS duplicate rejected (rows with value: 1 -> 1, insert returned null)
+[now-sdk] Execution history: 
+https://dev493739.service-now.com/sys_script_execution_history.do?sys_id=3dce62dd93855b10be68f925b503d685
+
+

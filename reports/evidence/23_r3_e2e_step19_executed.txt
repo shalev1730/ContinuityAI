@@ -1,0 +1,30 @@
+﻿
+PROBE {"at":"2026-12-08 14:26:11","req":{"number":"REQ0010011","sys_id":"04a9439d93895b10be68f925b503d60a","request_sta
+te":"closed_complete","active":"0"},"ritm":{"number":"RITM0010011","sys_id":"cca9439d93895b10be68f925b503d60a","state":
+"Closed Complete","active":"0","stage":"request_approved","vars":{"absent_user":"ליאור כהן ","dept_head":"מאיה לוי 
+","start":"2027-01-11","end":"2027-01-12","reason":"vacation","description":"בדיקת קבלה R3"}},"approvals":[{"sys_id":"0
+5a9839d93895b10be68f925b503d683","approver":"cai.maya","state":"approved","updated_by":"cai.maya","updated":"2026-12-08
+ 14:21:30"}],"flow":[{"sys_id":"d4a9439dd6895b104f34802f6383e05f","name":"Continuity – Absence Request","state":"COMPLE
+TE","actions":[]}],"cards":[{"sys_id":"341a83dd93895b10be68f925b503d6c8","user":"cai.lior","type":"absence","week":"202
+7-01-10","sun":"0","mon":"8","tue":"8","updated":"2026-12-08 14:25:39"}],"log":["2026-12-08 14:21:31 | scan_items | 
+success |  | cai.lior | system | 341ac3dd93895b10be68f925b503d626 | ","2026-12-08 14:21:31 | match_candidates | 
+success |  | cai.lior | system | c91ac3dd93895b10be68f925b503d663 | ","2026-12-08 14:21:31 | approval_decision | 
+success |  | cai.lior | cai.maya | f81a83dd93895b10be68f925b503d6a5 | ","2026-12-08 14:25:10 | allocation_approved | 
+success |  | cai.lior | cai.maya | 9eea4b9193c95b10be68f925b503d6b1 | cca9439d93895b10","2026-12-08 14:25:39 | 
+handover_summary | success |  | cai.lior | system | 190b4f9193c95b10be68f925b503d644 | ","2026-12-08 14:25:39 | 
+transfer_hours | success |  | cai.or | system | 1d0b4f9193c95b10be68f925b503d641 | cca9439d93895b10","2026-12-08 
+14:25:39 | exec_claim | success |  | cai.lior | system | 550b4f9193c95b10be68f925b503d62b | 
+cca9439d93895b10","2026-12-08 14:25:39 | transfer_hours | success |  | cai.itzik | system | 
+550b4f9193c95b10be68f925b503d63a | cca9439d93895b10","2026-12-08 14:25:39 | exec_item | success |  | cai.lior | system 
+| d10b4f9193c95b10be68f925b503d642 | cca9439d93895b10"],"notes":["2026-12-08 14:19:37 מאיה לוי  requested to approve 
+task","2026-12-08 14:21:30 System Administrator approved the task by impersonating מאיה לוי ","2026-12-08 14:25:39 כל 
+פריטי העבודה כוסו; ההיעדרות נרשמה"],"tasks":[{"number":"PRJTASK002003","sys_id":"99890b1d93895b10be68f925b503d644","rp"
+:"11898b5d93895b10be68f925b503d6d7","rp_planned":"16","ewt":[{"sys_id":"190b4f9193c95b10be68f925b503d62c","user":"cai.i
+tzik","planned":"10","replacement":"1","updated":"2026-12-08 14:25:39"},{"sys_id":"19898b5d93895b10be68f925b503d6d8","u
+ser":"cai.lior","planned":"0","replacement":"0","updated":"2026-12-08 14:25:39"},{"sys_id":"950b4f9193c95b10be68f925b50
+3d63b","user":"cai.or","planned":"6","replacement":"1","updated":"2026-12-08 14:25:39"}],"work":[{"sys_id":"510b4f9193c
+95b10be68f925b503d63c","user":"cai.or","week":"2027-01-10","days":"0/6/0/0/0"},{"sys_id":"510b4f9193c95b10be68f925b503d
+62e","user":"cai.itzik","week":"2027-01-10","days":"0/8/2/0/0"},{"sys_id":"91898b5d93895b10be68f925b503d6db","user":"ca
+i.lior","week":"2027-01-03","days":"0/0/0/0/0"}]}]}
+
+

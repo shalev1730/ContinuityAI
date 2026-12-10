@@ -1,0 +1,14 @@
+﻿
+PROBE {"at":"2026-12-08 14:20:09","req":{"number":"REQ0010011","sys_id":"04a9439d93895b10be68f925b503d60a","request_sta
+te":"in_process","active":"1"},"ritm":{"number":"RITM0010011","sys_id":"cca9439d93895b10be68f925b503d60a","state":"Open
+","active":"1","stage":"request_approved","vars":{"absent_user":"ליאור כהן ","dept_head":"מאיה לוי 
+","start":"2027-01-11","end":"2027-01-12","reason":"vacation","description":"בדיקת קבלה R3"}},"approvals":[{"sys_id":"0
+5a9839d93895b10be68f925b503d683","approver":"cai.maya","state":"requested","updated_by":"system","updated":"2026-12-08 
+14:19:37"}],"flow":[{"sys_id":"d4a9439dd6895b104f34802f6383e05f","name":"Continuity – Absence 
+Request","state":"WAITING","actions":[]}],"cards":[],"log":[],"notes":["2026-12-08 14:19:37 מאיה לוי  requested to 
+approve task"],"tasks":[{"number":"PRJTASK002003","sys_id":"99890b1d93895b10be68f925b503d644","rp":"11898b5d93895b10be6
+8f925b503d6d7","rp_planned":"16","ewt":[{"sys_id":"19898b5d93895b10be68f925b503d6d8","user":"cai.lior","planned":"16","
+replacement":"0","updated":"2026-12-08 14:19:05"}],"work":[{"sys_id":"91898b5d93895b10be68f925b503d6db","user":"cai.lio
+r","week":"2027-01-03","days":"4/4/4/4/0"}]}]}
+
+
